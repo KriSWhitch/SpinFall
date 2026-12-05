@@ -1,0 +1,119 @@
+# Spec Delta
+
+## Purpose
+
+Provides run-scoped inventory and equipment interactions for arranging weapons and passive upgrade chips between a ten-cell quickbar stash and the six-slot drum.
+
+## ADDED Requirements
+
+### Requirement: Ten-Cell Quickbar Stash
+The loadout interface SHALL present exactly ten stash cells in a dedicated layout region that does not cover the Canvas or arena elements.
+
+#### Scenario: Display the Quickbar
+- **WHEN** the player views an active, ready, or paused arena
+- **THEN** ten stash cells are visible outside the Canvas area
+
+#### Scenario: Display a Balanced Mobile Quickbar
+- **WHEN** the quickbar is displayed at a narrow viewport width
+- **THEN** the ten cells are arranged in five columns and two equal-height rows, and chip counts do not make either row taller
+
+### Requirement: Select Stash Cells by Pointer or Number Key
+The player SHALL be able to select a stash cell by clicking it or pressing its assigned number key; keys `1` through `9` select cells one through nine, and `0` selects cell ten.
+
+#### Scenario: Select a Cell by Number Key
+- **WHEN** the player presses a number key from `1` through `9` or `0`
+- **THEN** the corresponding quickbar cell becomes selected without changing the arena simulation phase
+
+#### Scenario: Select a Cell by Pointer
+- **WHEN** the player clicks a stash cell
+- **THEN** that cell becomes selected for a subsequent equipment action
+
+### Requirement: Move and Swap Weapons
+The player SHALL be able to move an unstackable weapon item between the stash and any of the six drum slots by dragging it or selecting it and clicking a target slot.
+
+#### Scenario: Equip a Weapon in an Empty Slot
+- **WHEN** the player selects a weapon in the stash and clicks an empty drum slot
+- **THEN** the weapon is installed in that slot and removed from its stash cell
+
+#### Scenario: Swap a Weapon with an Occupied Slot
+- **WHEN** the player selects a weapon in the stash and targets an occupied drum slot
+- **THEN** the selected weapon replaces the installed weapon and the replaced weapon is returned to the selected stash cell
+
+#### Scenario: Move a Weapon Between Drum Slots
+- **WHEN** the player drags an installed weapon to another drum slot
+- **THEN** the weapon moves to the target slot and any weapon already there moves to the source slot
+
+#### Scenario: Reject an Invalid Move
+- **WHEN** a weapon is dropped on a target that cannot accept it
+- **THEN** the weapon remains in its original location and no item is lost
+
+### Requirement: Stack and Apply Passive Chips
+The stash SHALL stack identical chips, and an attacking weapon SHALL retain its attached chips when moved between drum slots.
+
+#### Scenario: Stack Identical Chips in the Stash
+- **WHEN** an identical chip is moved into a stash cell that already contains that chip type
+- **THEN** the cell displays one stack with the combined chip count
+
+#### Scenario: Apply a Chip to a Weapon
+- **WHEN** the player selects a chip stack and clicks an attacking weapon
+- **THEN** one chip is attached to that weapon, the source stack decreases by one, and the weapon's effective stats update
+
+#### Scenario: Stack Identical Chips on a Weapon
+- **WHEN** the player applies a chip to a weapon that already has the same chip type
+- **THEN** the weapon's attached chip count increases and the chip's passive effect stacks
+
+#### Scenario: Move a Weapon with Attached Chips
+- **WHEN** the player moves a weapon to another drum slot
+- **THEN** all chips attached to that weapon move with it and continue to affect that weapon
+
+### Requirement: Provide Initial Passive Chip Types
+The initial chip set SHALL include configurable damage and attack-speed upgrades that apply cumulatively to an attacking weapon.
+
+#### Scenario: Apply Damage Chips
+- **WHEN** one or more damage chips are attached to an attacking weapon
+- **THEN** each chip contributes its configured damage bonus to that weapon's effective damage
+
+#### Scenario: Apply Attack-Speed Chips
+- **WHEN** one or more attack-speed chips are attached to an attacking weapon
+- **THEN** each chip contributes its configured attack-speed bonus to that weapon's effective firing interval
+
+#### Scenario: Display Effective Weapon Stats
+- **WHEN** a weapon with attached chips is inspected
+- **THEN** its displayed damage and attack interval reflect all attached chip bonuses
+
+### Requirement: Edit Loadout Only While the Run Is Stopped
+The player SHALL be able to manage stash items and drum slots while the run is ready or paused, but not while the simulation is active.
+
+#### Scenario: Edit Loadout While Paused
+- **WHEN** the player selects or moves an item while the run is paused
+- **THEN** the loadout changes without advancing game time
+
+#### Scenario: Reject Loadout Changes During Active Play
+- **WHEN** the player attempts an equipment action while the run is active
+- **THEN** the loadout remains unchanged
+
+### Requirement: Preview a Dragged Weapon Sector
+The arena SHALL preview a dragged weapon's effective sector and range at the targeted drum slot without changing the installed loadout.
+
+#### Scenario: Preview a Weapon over a Drum Slot
+- **WHEN** the player drags an attacking weapon over a drum slot while the run is ready or paused
+- **THEN** Canvas shows the weapon's effective sector and range at that slot until the drag ends
+
+#### Scenario: Preserve the Core Attack Origin
+- **WHEN** a weapon preview or attack is rendered at any drum slot
+- **THEN** the preview sector and attack trajectory originate from the core center, not from the slot cell
+
+### Requirement: Preserve Normal and Test Loadout Presets
+Normal runs SHALL retain the Gatling starter loadout and an empty stash, while Test Arena runs SHALL retain their full weapon preset and provide test chips in the stash.
+
+#### Scenario: Start a Normal Run
+- **WHEN** a normal run enters the ready phase
+- **THEN** Gatling is installed in its starter slot and the other drum slots and stash cells are empty
+
+#### Scenario: Start a Test Arena Run
+- **WHEN** a Test Arena run enters the ready phase
+- **THEN** the existing full weapon preset is installed and the stash contains enough identical test chips to exercise stacking
+
+#### Scenario: Keep Inventory Run-Scoped
+- **WHEN** a fresh run is created
+- **THEN** its stash and loadout use that run mode's initial contents without loading or saving persistent inventory

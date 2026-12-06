@@ -1,9 +1,18 @@
 import type { NextConfig } from "next";
 
+const isStaticExport = process.env.STATIC_EXPORT === "true";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !isStaticExport,
+  partialPrefetching: !isStaticExport,
+  ...(isStaticExport
+    ? {
+        output: "export" as const,
+        basePath: "/Spinfall",
+        distDir: "out",
+        trailingSlash: true,
+      }
+    : {}),
   turbopack: {
     rules: {
       "*.css": {

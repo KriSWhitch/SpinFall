@@ -1,26 +1,11 @@
-import {
-  cloneRewardAffixInstances,
-  RUN_PROGRESSION_CONFIG,
-  type GlobalPerkType,
-  type RewardAffixInstance,
-} from "../config/progression-config";
-
-export type GlobalPerkStacks = Record<GlobalPerkType, number>;
-
-export interface GlobalPerkInstance {
-  readonly type: GlobalPerkType;
-  readonly affixes: readonly RewardAffixInstance[];
-}
-
-export interface RunProgressionSnapshot {
-  readonly totalXp: number;
-  readonly level: number;
-  readonly xpIntoCurrentLevel: number;
-  readonly xpForNextLevel: number | null;
-  readonly pendingLevelUpChoices: readonly number[];
-  readonly globalPerkStacks: Readonly<GlobalPerkStacks>;
-  readonly globalPerkInstances: readonly GlobalPerkInstance[];
-}
+import { RUN_PROGRESSION_CONFIG } from "../config/progression-config";
+import { cloneRewardAffixInstances } from "../config/progression-config.helpers";
+import type { GlobalPerkType, RewardAffixInstance } from "../config/progression-config.types";
+import { createPerkStacks, getLevelXpThreshold } from "./run-progression-state.helpers";
+import type {
+  GlobalPerkInstance,
+  RunProgressionSnapshot,
+} from "./run-progression-state.types";
 
 export class RunProgressionState {
   private totalXpValue = 0;
@@ -114,32 +99,4 @@ export class RunProgressionState {
     this.pendingLevelUpChoicesValue = [];
     this.globalPerkInstancesValue = [];
   }
-}
-
-export function getLevelXpThreshold(level: number): number {
-  if (
-    !Number.isSafeInteger(level) ||
-    level < 1 ||
-    level >= RUN_PROGRESSION_CONFIG.level.maxLevel
-  ) {
-    throw new RangeError("XP threshold level is outside its configured limits.");
-  }
-  return Math.ceil(
-    RUN_PROGRESSION_CONFIG.level.firstThresholdXp *
-      RUN_PROGRESSION_CONFIG.level.thresholdGrowth ** (level - 1),
-  );
-}
-
-function createPerkStacks(
-  perks: readonly GlobalPerkInstance[],
-): GlobalPerkStacks {
-  const stacks: GlobalPerkStacks = {
-    damage: 0,
-    "attack-speed": 0,
-    range: 0,
-  };
-  for (const perk of perks) {
-    stacks[perk.type] += 1;
-  }
-  return stacks;
 }

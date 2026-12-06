@@ -1,14 +1,9 @@
-import {
-  BASTION_BEHAVIOR_CONFIG,
-  ENEMY_CONFIGS,
-  type BastionBehaviorConfig,
-  type EnemyConfig,
-} from "../config/game-config";
+import { BASTION_BEHAVIOR_CONFIG, ENEMY_CONFIGS } from "../config/game-config";
+import type { BastionBehaviorConfig, EnemyConfig } from "../config/game-config.types";
 import {
   moveEnemyTowardCore,
-  type CorePosition,
-  type EnemyState,
-} from "./enemy-state";
+} from "./enemy-state.helpers";
+import type { CorePosition, EnemyState } from "./enemy-state.types";
 
 export class Bastion implements EnemyState {
   readonly type = "bastion";

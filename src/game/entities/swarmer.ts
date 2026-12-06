@@ -1,14 +1,7 @@
-import {
-  SWARMER_CONFIG,
-  type EnemyConfig,
-} from "../config/game-config";
-import {
-  moveEnemyTowardCore,
-  type CorePosition,
-  type EnemyState,
-} from "./enemy-state";
-
-export type { CorePosition } from "./enemy-state";
+import { SWARMER_CONFIG } from "../config/game-config";
+import type { EnemyConfig } from "../config/game-config.types";
+import { moveEnemyTowardCore } from "./enemy-state.helpers";
+import type { CorePosition, EnemyState } from "./enemy-state.types";
 
 export class Swarmer implements EnemyState {
   readonly type = "swarmer";

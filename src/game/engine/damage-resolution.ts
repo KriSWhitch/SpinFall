@@ -1,11 +1,7 @@
 import type { Bastion } from "../entities/bastion";
-import type { CombatTarget } from "../entities/combat-target";
+import type { CombatTarget } from "../entities/combat-target.types";
 import { isEclipseObeliskTarget } from "../entities/combat-target";
-
-export interface WeaponDamageResult {
-  readonly damageDealt: number;
-  readonly defeated: boolean;
-}
+import type { WeaponDamageResult } from "./damage-resolution.types";
 
 export function applyWeaponDamage(
   target: CombatTarget,

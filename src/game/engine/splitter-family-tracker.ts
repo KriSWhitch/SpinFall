@@ -1,10 +1,5 @@
-import type { SplitterFamilyRewardEvent } from "./reward-eligibility";
-
-export type { SplitterFamilyRewardEvent } from "./reward-eligibility";
-
-interface SplitterFamilyState {
-  readonly remainingFragmentIds: Set<string>;
-}
+import type { SplitterFamilyRewardEvent } from "./reward-eligibility.types";
+import type { SplitterFamilyState } from "./splitter-family-tracker.types";
 
 export class SplitterFamilyTracker {
   private readonly families = new Map<string, SplitterFamilyState>();

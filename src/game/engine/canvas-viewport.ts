@@ -3,37 +3,14 @@ import {
   getSlotWorldAngleDeg,
   TURRET_SLOT_COUNT,
 } from "./turret-angles";
-
-const REFERENCE_ARENA_SIZE = 840;
-
-export interface CanvasPoint {
-  x: number;
-  y: number;
-}
-
-export interface CanvasClientRect {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-}
-
-export interface CanvasBackingSize {
-  width: number;
-  height: number;
-}
-
-export interface CanvasWorldViewport {
-  width: number;
-  height: number;
-  scale: number;
-}
-
-export interface SectorHitRegion {
-  slotIndex: number;
-  range: number;
-  angleDeg: number;
-}
+import { REFERENCE_ARENA_SIZE } from "./canvas-viewport.constants";
+import type {
+  CanvasBackingSize,
+  CanvasClientRect,
+  CanvasPoint,
+  CanvasWorldViewport,
+  SectorHitRegion,
+} from "./canvas-viewport.types";
 
 export function getCanvasWorldViewport(
   canvasWidth: number,

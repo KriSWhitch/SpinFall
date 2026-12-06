@@ -1,59 +1,11 @@
-import type { RewardEligibilityEvent } from "./reward-eligibility";
-import type { RewardOffer } from "./reward-generation";
-import type { GlobalPerkInstance } from "./run-progression-state";
-
-export type ArenaAudioCue =
-  | "run-start"
-  | "weapon-fire"
-  | "core-damaged"
-  | "reward-collected"
-  | "level-up"
-  | "run-won"
-  | "run-defeated";
-
-export interface HudSnapshot {
-  readonly elapsedMs: number;
-  readonly coreHealth: number;
-  readonly maxCoreHealth: number;
-  readonly level: number;
-  readonly xpIntoCurrentLevel: number;
-  readonly xpForNextLevel: number | null;
-  readonly globalPerks: readonly GlobalPerkInstance[];
-}
-
-export interface RunStatisticsSnapshot {
-  readonly elapsedMs: number;
-  readonly level: number;
-  readonly completedEnemyDefeats: number;
-}
-
-export interface RunResultSnapshot extends RunStatisticsSnapshot {
-  readonly outcome: "victory" | "defeat";
-}
-
-export type GameSemanticEvent =
-  | { readonly type: "run-started" }
-  | { readonly type: "run-restarted" }
-  | { readonly type: "run-paused" }
-  | { readonly type: "run-resumed" }
-  | { readonly type: "run-defeated" }
-  | { readonly type: "run-won" }
-  | { readonly type: "run-result"; readonly result: RunResultSnapshot }
-  | {
-      readonly type: "booster-chest-collected";
-      readonly pickupId: string;
-      readonly offer: RewardOffer;
-    }
-  | {
-      readonly type: "level-up-queued";
-      readonly level: number;
-      readonly offer: RewardOffer;
-    }
-  | RewardEligibilityEvent;
-
-type EventListener = (event: GameSemanticEvent) => void;
-type AudioCueListener = (cue: ArenaAudioCue) => void;
-type HudListener = (snapshot: HudSnapshot) => void;
+import type {
+  ArenaAudioCue,
+  AudioCueListener,
+  EventListener,
+  GameSemanticEvent,
+  HudListener,
+  HudSnapshot,
+} from "./game-ui-bridge.types";
 
 export class GameUiBridge {
   private readonly eventListeners = new Set<EventListener>();

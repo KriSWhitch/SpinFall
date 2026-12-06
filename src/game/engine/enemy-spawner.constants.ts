@@ -1,0 +1,1 @@
+export const SPAWN_ARENA_RADIUS_RATIO = 0.46;

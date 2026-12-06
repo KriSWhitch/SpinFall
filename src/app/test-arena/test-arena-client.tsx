@@ -3,13 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import { GameScreen } from "@/components/game-screen";
-import type { ArenaTestScenario } from "@/game/engine/arena-session";
+import { GameScreen } from "@/features/arena/game-screen";
+import type { ArenaTestScenario } from "@/game/arena/arena-session.types";
 import {
   createFullStashRewardTestLoadout,
   createEclipseEventTestLoadout,
   createFinalAssaultTestLoadout,
-} from "@/game/engine/loadout-state";
+} from "@/game/loadout/loadout-test-presets";
+import styles from "./test-arena.module.css";
 
 type TestArenaSelection = "loadout-sandbox" | ArenaTestScenario;
 
@@ -21,20 +22,17 @@ const SCENARIOS: readonly {
   {
     id: "eclipse-boss",
     title: "Eclipse Boss · 5:00",
-    description:
-      "Level 12 with double chip stacks and extra damage and attack-speed perks.",
+    description: "Level 12 · Double chips · Damage and attack-speed perks.",
   },
   {
     id: "final-assault",
     title: "Final Assault · 10:00",
-    description:
-      "Start at level 21 with stronger weapons, more chips, and core perks.",
+    description: "Level 21 · Strong weapons · Extra chips and core perks.",
   },
   {
     id: "loadout-sandbox",
     title: "Loadout Sandbox",
-    description:
-      "Use the reward-testing stash to try weapons, chips, and loadout changes.",
+    description: "Test weapons, chips, and loadout changes with the reward stash.",
   },
 ];
 
@@ -63,29 +61,59 @@ export default function TestArenaClient() {
   }
 
   return (
-    <main className="test-scenario-shell">
-      <section className="test-scenario-panel" aria-labelledby="test-arena-title">
-        <p className="eyebrow">TEST ARENA</p>
-        <h1 id="test-arena-title">Choose a test scenario</h1>
-        <p className="test-scenario-intro">
+    <main
+      className={`grid min-h-[100dvh] place-items-center overflow-auto p-[clamp(20px,5vw,64px)] max-[640px]:p-3 ${styles.shell} ${styles.compact}`}
+    >
+      <section
+        className={`w-[min(100%,1040px)] rounded-[20px] p-[clamp(22px,4vw,48px)] max-[640px]:rounded-2xl max-[640px]:p-4 ${styles.panel} ${styles.compact}`}
+        aria-labelledby="test-arena-title"
+      >
+        <p className="m-0 font-mono text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase">
+          TEST ARENA
+        </p>
+        <h1
+          className={`m-0 text-[clamp(28px,5vw,48px)] text-[#e2faff] max-[360px]:text-[22px] ${styles.title}`}
+          id="test-arena-title"
+        >
+          Choose a test scenario
+        </h1>
+        <p
+          className={`mt-3 mb-7 leading-[1.6] text-[var(--muted)] max-[640px]:mt-2 max-[640px]:mb-3 max-[640px]:text-[13px] max-[640px]:leading-[1.4] ${styles.subtitle}`}
+        >
           Start directly at either timed event, or open the loadout sandbox.
         </p>
-        <div className="test-scenario-grid">
+        <div className={`grid grid-cols-3 gap-3.5 max-[640px]:grid-cols-1 max-[640px]:gap-2 ${styles.scenarios}`}>
           {SCENARIOS.map((scenario) => (
             <button
-              className="test-scenario-card"
+              className={`flex min-h-[170px] cursor-pointer flex-col gap-3.5 rounded-[14px] p-5 text-left max-[640px]:min-h-[78px] max-[640px]:flex-row max-[640px]:items-center max-[640px]:gap-3 max-[640px]:p-3 ${styles.card}`}
               key={scenario.id}
               type="button"
               onClick={() => setSelection(scenario.id)}
             >
-              <strong>{scenario.title}</strong>
-              <span>{scenario.description}</span>
+              <strong
+                className={`font-mono text-[17px] font-semibold max-[640px]:w-[100px] max-[640px]:shrink-0 max-[640px]:text-[13px] max-[640px]:leading-[1.3] ${styles.cardTitle}`}
+              >
+                {scenario.title}
+              </strong>
+              <span
+                className={`leading-[1.5] max-[640px]:text-[13px] max-[640px]:leading-[1.35] ${styles.cardDescription}`}
+              >
+                {scenario.description}
+              </span>
             </button>
           ))}
         </div>
-        <Link className="test-scenario-back" href="/">
-          <span aria-hidden="true">←</span>
-          Back to Main Menu
+        <Link
+          className={`mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-[14px] font-semibold no-underline max-[640px]:mt-3 ${styles.back}`}
+          href="/"
+        >
+          <span
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-[18px] leading-none"
+            aria-hidden="true"
+          >
+            ←
+          </span>
+          <span className="leading-5">Back to Main Menu</span>
         </Link>
       </section>
     </main>

@@ -1,12 +1,7 @@
-import {
-  ENEMY_CONFIGS,
-  type EnemyConfig,
-} from "../config/game-config";
-import {
-  moveEnemyTowardCore,
-  type CorePosition,
-  type EnemyState,
-} from "./enemy-state";
+import { ENEMY_CONFIGS } from "../config/game-config";
+import type { EnemyConfig } from "../config/game-config.types";
+import { moveEnemyTowardCore } from "./enemy-state.helpers";
+import type { CorePosition, EnemyState } from "./enemy-state.types";
 
 export class Tank implements EnemyState {
   readonly type = "tank";

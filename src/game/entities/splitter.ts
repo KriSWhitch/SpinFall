@@ -1,13 +1,8 @@
-import {
-  ENEMY_CONFIGS,
-  SPLITTER_BEHAVIOR_CONFIG,
-  type EnemyConfig,
-} from "../config/game-config";
-import {
-  moveEnemyTowardCore,
-  type CorePosition,
-  type EnemyState,
-} from "./enemy-state";
+import { ENEMY_CONFIGS, SPLITTER_BEHAVIOR_CONFIG } from "../config/game-config";
+import type { EnemyConfig } from "../config/game-config.types";
+import { moveEnemyTowardCore } from "./enemy-state.helpers";
+import type { CorePosition, EnemyState } from "./enemy-state.types";
+import { SplitterFragment } from "./splitter-fragment";
 
 export class Splitter implements EnemyState {
   readonly type = "splitter";
@@ -59,27 +54,5 @@ export class Splitter implements EnemyState {
         );
       },
     );
-  }
-}
-
-export class SplitterFragment implements EnemyState {
-  readonly type = "splitter-fragment";
-  health: number;
-
-  constructor(
-    readonly id: string,
-    readonly familyId: string,
-    public x: number,
-    public y: number,
-    readonly config: EnemyConfig = ENEMY_CONFIGS["splitter-fragment"],
-  ) {
-    if (!Number.isFinite(x) || !Number.isFinite(y)) {
-      throw new RangeError("Splitter fragment coordinates must be finite numbers.");
-    }
-    this.health = config.maxHealth;
-  }
-
-  moveToward(core: CorePosition, deltaMs: number): void {
-    moveEnemyTowardCore(this, core, deltaMs);
   }
 }

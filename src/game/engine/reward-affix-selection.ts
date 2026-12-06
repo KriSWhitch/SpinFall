@@ -1,13 +1,9 @@
-import {
-  cloneRewardAffixInstances,
-  REWARD_AFFIX_TIERS,
-  RUN_PROGRESSION_CONFIG,
-  type RewardAffixDefinition,
-  type RewardAffixInstance,
-  type RewardAffixTarget,
-  type RewardRarity,
-} from "../config/progression-config";
-import { sampleRandomValue, type RandomSource } from "./random-source";
+import { RUN_PROGRESSION_CONFIG } from "../config/progression-config";
+import { cloneRewardAffixInstances } from "../config/progression-config.helpers";
+import { REWARD_AFFIX_TIERS } from "../config/progression-config.constants";
+import type { RewardAffixDefinition, RewardAffixInstance, RewardAffixTarget, RewardRarity } from "../config/progression-config.types";
+import { sampleRandomValue } from "./random-source";
+import type { RandomSource } from "./random-source.types";
 
 export function rollRewardAffixes(
   target: RewardAffixTarget,

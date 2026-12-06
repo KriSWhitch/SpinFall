@@ -1,42 +1,25 @@
 import { WEAPON_CHIP_CONFIGS } from "../config/game-config";
-import {
-  cloneRewardAffixInstances,
-  type RewardAffixInstance,
-} from "../config/progression-config";
+import { cloneRewardAffixInstances } from "../config/progression-config.helpers";
+import type { RewardAffixInstance } from "../config/progression-config.types";
 import {
   applyChipRewardToWeapon,
   applyWeaponRewardToSlot,
-  createWeaponInstance,
-  type LoadoutOperationFailure,
-  type LoadoutState,
-  type StashCell,
-} from "./loadout-state";
-import type { RunProgressionState } from "./run-progression-state";
+} from "../loadout/loadout-operations";
 import {
-  getRewardOptionDelivery,
-  type RewardOfferContext,
-  type RewardOption,
-} from "./reward-generation";
-
-export type RewardChoiceAction =
-  | { readonly kind: "store"; readonly stashIndex: number }
-  | { readonly kind: "direct-apply"; readonly targetSlotIndex: number }
-  | { readonly kind: "replace-stash"; readonly stashIndex: number }
-  | { readonly kind: "claim-perk" }
-  | { readonly kind: "skip" };
-
-export type RewardChoiceResult =
-  | {
-      readonly ok: true;
-      readonly state: LoadoutState;
-      readonly skipped: boolean;
-      readonly perkGranted: boolean;
-    }
-  | {
-      readonly ok: false;
-      readonly state: LoadoutState;
-      readonly reason: LoadoutOperationFailure;
-    };
+  createWeaponInstance,
+} from "../loadout/loadout-state";
+import type {
+  LoadoutOperationFailure,
+  LoadoutState,
+  StashCell,
+} from "../loadout/loadout.types";
+import type { RunProgressionState } from "./run-progression-state";
+import { getRewardOptionDelivery } from "./reward-generation";
+import type { RewardOfferContext, RewardOption } from "./reward-generation.types";
+import type {
+  RewardChoiceAction,
+  RewardChoiceResult,
+} from "./reward-resolution.types";
 
 export function resolveRewardChoice(
   state: LoadoutState,

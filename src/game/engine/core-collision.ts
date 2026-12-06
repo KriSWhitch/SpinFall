@@ -1,15 +1,8 @@
-import {
-  CORE_CONFIG,
-  type CoreConfig,
-} from "../config/game-config";
-import type { EnemyState } from "../entities/enemy-state";
+import { CORE_CONFIG } from "../config/game-config";
+import type { CoreConfig } from "../config/game-config.types";
+import type { EnemyState } from "../entities/enemy-state.types";
 import { GameUiBridge } from "./game-ui-bridge";
-
-export interface CoreCollisionResult {
-  readonly damagedEnemyIds: readonly string[];
-  readonly health: number;
-  readonly defeated: boolean;
-}
+import type { CoreCollisionResult } from "./core-collision.types";
 
 export class CoreCollisionSystem {
   private currentHealth: number;

@@ -1,0 +1,1 @@
+export const REFERENCE_ARENA_SIZE = 840;

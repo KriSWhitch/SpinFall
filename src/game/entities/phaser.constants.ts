@@ -1,0 +1,2 @@
+export const PHASER_ARENA_RADIUS_RATIO = 0.46;
+export const PHASER_LANDING_ATTEMPT_LIMIT = 32;

@@ -1,27 +1,13 @@
-import {
-  type AmplifierConfig,
-  type WeaponConfig,
-  type WeaponDefinition,
-} from "../config/game-config";
-import {
-  cloneRewardAffixInstances,
-  RUN_PROGRESSION_CONFIG,
-} from "../config/progression-config";
+import type { AmplifierConfig, WeaponConfig, WeaponDefinition } from "../config/game-config.types";
+import { RUN_PROGRESSION_CONFIG } from "../config/progression-config";
+import { cloneRewardAffixInstances } from "../config/progression-config.helpers";
 import type {
   GlobalPerkInstance,
   GlobalPerkStacks,
-} from "./run-progression-state";
+} from "./run-progression-state.types";
 import { TURRET_SLOT_COUNT } from "./turret-angles";
-
-export interface AmplifierBonuses {
-  readonly damageBonus: number;
-  readonly attackSpeedBonus: number;
-}
-
-const NO_AMPLIFIER_BONUS: AmplifierBonuses = {
-  damageBonus: 0,
-  attackSpeedBonus: 0,
-};
+import { NO_AMPLIFIER_BONUS } from "./amplifier-bonuses.constants";
+import type { AmplifierBonuses } from "./amplifier-bonuses.types";
 
 function isAmplifier(
   weapon: WeaponDefinition | null,

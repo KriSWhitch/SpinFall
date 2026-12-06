@@ -1,0 +1,57 @@
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  border-radius: 12px;
+  background: rgba(8, 47, 59, 0.2);
+}
+
+.identity {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.visual {
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.name {
+  margin: 0;
+  color: #e0fbff;
+  font: 600 14px/1.35 var(--font-mono, Consolas, monospace);
+  text-align: center;
+}
+
+.description {
+  margin: 0;
+  color: #b8c8d6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .description {
+    max-width: 42ch;
+  }
+}

@@ -2,32 +2,16 @@ import {
   CORE_CONFIG,
 } from "../config/game-config";
 import { RUN_PROGRESSION_CONFIG } from "../config/progression-config";
-import type { RunPhase } from "./run-state";
-import {
-  sampleRandomValue,
-  type RandomSource,
-} from "./random-source";
-import type { RewardEligibilityEvent } from "./reward-eligibility";
-
-export interface RewardPickupPosition {
-  readonly x: number;
-  readonly y: number;
-}
-
-export type RewardPickup =
-  | (RewardPickupPosition & {
-      readonly id: string;
-      readonly kind: "xp";
-      readonly amount: number;
-    })
-  | (RewardPickupPosition & {
-      readonly id: string;
-      readonly kind: "booster-chest";
-    });
-
-type NewRewardPickup =
-  | Omit<Extract<RewardPickup, { kind: "xp" }>, "id">
-  | Omit<Extract<RewardPickup, { kind: "booster-chest" }>, "id">;
+import type { RunPhase } from "./run-state.types";
+import { sampleRandomValue } from "./random-source";
+import type { RandomSource } from "./random-source.types";
+import type { RewardEligibilityEvent } from "./reward-eligibility.types";
+import { getRewardSourceKey } from "./reward-pickups.helpers";
+import type {
+  NewRewardPickup,
+  RewardPickup,
+  RewardPickupPosition,
+} from "./reward-pickups.types";
 
 export class RewardPickupSystem {
   private pickups: RewardPickup[] = [];
@@ -178,10 +162,4 @@ export class RewardPickupSystem {
       id: `reward-pickup-${this.nextPickupId++}`,
     };
   }
-}
-
-function getRewardSourceKey(event: RewardEligibilityEvent): string {
-  return event.enemyType === "splitter"
-    ? `splitter-family:${event.familyId}`
-    : `enemy:${event.enemyId}`;
 }

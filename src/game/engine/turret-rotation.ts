@@ -1,37 +1,16 @@
 import { normalizeAngleDegrees } from "./turret-angles";
-
-type RotationDirection = -1 | 1;
-
-export interface TurretRotationOptions {
-  initialAngleDeg?: number;
-  rotationSpeedDegPerSecond?: number;
-  quickTurnDurationMs?: number;
-}
-
-interface QuickTurn {
-  direction: RotationDirection;
-  startAngleDeg: number;
-  elapsedMs: number;
-}
-
-const COUNTERCLOCKWISE_KEYS = new Set(["a", "arrowleft"]);
-const CLOCKWISE_KEYS = new Set(["d", "arrowright"]);
-const PHYSICAL_KEY_CODES: Readonly<Record<string, string>> = {
-  KeyA: "a",
-  KeyD: "d",
-  KeyQ: "q",
-  KeyE: "e",
-  ArrowLeft: "arrowleft",
-  ArrowRight: "arrowright",
-};
-const TURNTABLE_CONTROL_KEYS = new Set([
-  ...COUNTERCLOCKWISE_KEYS,
-  ...CLOCKWISE_KEYS,
-  "q",
-  "e",
-]);
-const DEFAULT_ROTATION_SPEED_DEG_PER_SECOND = 120;
-const DEFAULT_QUICK_TURN_DURATION_MS = 135;
+import {
+  CLOCKWISE_KEYS,
+  COUNTERCLOCKWISE_KEYS,
+  DEFAULT_QUICK_TURN_DURATION_MS,
+  DEFAULT_ROTATION_SPEED_DEG_PER_SECOND,
+} from "./turret-rotation.constants";
+import { normalizeTurretKey } from "./turret-rotation.helpers";
+import type {
+  QuickTurn,
+  RotationDirection,
+  TurretRotationOptions,
+} from "./turret-rotation.types";
 
 export class TurretRotation {
   private readonly heldKeys = new Set<string>();
@@ -66,6 +45,17 @@ export class TurretRotation {
 
   get angleDeg(): number {
     return this.currentAngleDeg;
+  }
+
+  rotateBy(deltaAngleDeg: number): void {
+    if (!Number.isFinite(deltaAngleDeg)) {
+      throw new RangeError("Rotation delta must be finite.");
+    }
+
+    this.currentAngleDeg = normalizeAngleDegrees(
+      this.currentAngleDeg + deltaAngleDeg,
+    );
+    this.quickTurn = null;
   }
 
   reset(angleDeg = 0): void {
@@ -173,12 +163,4 @@ export class TurretRotation {
 
     return counterclockwiseHeld ? -1 : 1;
   }
-}
-
-function normalizeTurretKey(key: string, code?: string): string {
-  const normalizedKey = key.toLowerCase();
-  if (TURNTABLE_CONTROL_KEYS.has(normalizedKey)) {
-    return normalizedKey;
-  }
-  return (code && PHYSICAL_KEY_CODES[code]) || normalizedKey;
 }

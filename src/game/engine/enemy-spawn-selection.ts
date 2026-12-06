@@ -1,39 +1,13 @@
+import { ENEMY_SPAWN_WEIGHT_CONFIG, ENEMY_UNLOCK_SCHEDULE } from "../config/game-config";
+import type { EnemySpawnWeightConfig, SpawnableEnemyType } from "../config/game-config.types";
+import { sampleRandomValue } from "./random-source";
+import type { RandomSource } from "./random-source.types";
 import {
-  ENEMY_SPAWN_WEIGHT_CONFIG,
-  ENEMY_UNLOCK_SCHEDULE,
-  type EnemySpawnWeightConfig,
-  type SpawnableEnemyType,
-} from "../config/game-config";
-import {
-  sampleRandomValue,
-  type RandomSource,
-} from "./random-source";
-
-export const ALL_SPAWNABLE_ENEMY_TYPES: readonly SpawnableEnemyType[] = [
-  "swarmer",
-  "tank",
-  "splitter",
-  "conductor",
-  "phaser",
-  "bastion",
-];
-const ELITE_ENEMY_TYPES: readonly SpawnableEnemyType[] = [
-  "conductor",
-  "phaser",
-  "bastion",
-];
-const ORDINARY_ENEMY_TYPES: readonly SpawnableEnemyType[] = [
-  "swarmer",
-  "tank",
-  "splitter",
-];
-
-export interface EnemySpawnPressure {
-  activeEliteCount: number;
-  totalEnemyCount: number;
-}
-
-export type EnemySpawnWeights = Record<SpawnableEnemyType, number>;
+  ALL_SPAWNABLE_ENEMY_TYPES,
+  ELITE_ENEMY_TYPES,
+  ORDINARY_ENEMY_TYPES,
+} from "./enemy-spawn-selection.constants";
+import type { EnemySpawnPressure, EnemySpawnWeights } from "./enemy-spawn-selection.types";
 
 export function getUnlockedEnemyTypesAt(
   elapsedRunMs: number,

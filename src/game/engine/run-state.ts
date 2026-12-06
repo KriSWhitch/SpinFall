@@ -1,4 +1,4 @@
-export type RunPhase = "ready" | "running" | "paused" | "ended";
+import type { RunPhase } from "./run-state.types";
 
 export class RunState {
   private phaseValue: RunPhase = "ready";

@@ -1,84 +1,29 @@
-import type { ArenaAudioCue } from "../game/engine/game-ui-bridge";
-
-export interface SfxAudioContext {
-  readonly currentTime: number;
-  readonly destination: AudioNode;
-  readonly state: AudioContextState;
-  createGain(): GainNode;
-  createOscillator(): OscillatorNode;
-  resume(): Promise<void>;
-  close(): Promise<void>;
-}
-
-type AudioContextFactory = () => SfxAudioContext | null;
-type AudioErrorHandler = (error: unknown) => void;
-
-const CUE_PROFILES: Record<
+import type {
   ArenaAudioCue,
-  {
-    readonly startFrequency: number;
-    readonly endFrequency: number;
-    readonly durationSeconds: number;
-    readonly gain: number;
-    readonly waveform: OscillatorType;
-  }
-> = {
-  "run-start": {
-    startFrequency: 440,
-    endFrequency: 660,
-    durationSeconds: 0.14,
-    gain: 0.12,
-    waveform: "sine",
-  },
-  "weapon-fire": {
-    startFrequency: 220,
-    endFrequency: 150,
-    durationSeconds: 0.055,
-    gain: 0.07,
-    waveform: "triangle",
-  },
-  "core-damaged": {
-    startFrequency: 130,
-    endFrequency: 65,
-    durationSeconds: 0.2,
-    gain: 0.18,
-    waveform: "sawtooth",
-  },
-  "reward-collected": {
-    startFrequency: 660,
-    endFrequency: 880,
-    durationSeconds: 0.16,
-    gain: 0.13,
-    waveform: "sine",
-  },
-  "level-up": {
-    startFrequency: 520,
-    endFrequency: 1040,
-    durationSeconds: 0.28,
-    gain: 0.15,
-    waveform: "sine",
-  },
-  "run-won": {
-    startFrequency: 440,
-    endFrequency: 880,
-    durationSeconds: 0.38,
-    gain: 0.16,
-    waveform: "sine",
-  },
-  "run-defeated": {
-    startFrequency: 330,
-    endFrequency: 110,
-    durationSeconds: 0.38,
-    gain: 0.16,
-    waveform: "triangle",
-  },
-};
-
-const WEAPON_FIRE_MIN_INTERVAL_SECONDS = 0.075;
+  AttackingWeaponType,
+} from "../game/engine/game-ui-bridge.types";
+import {
+  NON_WEAPON_CUE_PROFILES,
+  WEAPON_FIRE_MIN_INTERVAL_SECONDS,
+  WEAPON_FIRE_PROFILES,
+} from "./procedural-sfx.constants";
+import { createBrowserAudioContext } from "./procedural-sfx.helpers";
+import type {
+  AudioContextFactory,
+  AudioErrorHandler,
+  SfxCueProfile,
+  SfxAudioContext,
+  SfxNoiseLayerProfile,
+} from "./procedural-sfx.types";
 
 export class ProceduralSfxPlayer {
   private context: SfxAudioContext | null = null;
-  private lastWeaponFireAt = Number.NEGATIVE_INFINITY;
+  private readonly lastWeaponFireAt: Record<AttackingWeaponType, number> = {
+    gatling: Number.NEGATIVE_INFINITY,
+    scatter: Number.NEGATIVE_INFINITY,
+    railgun: Number.NEGATIVE_INFINITY,
+    tesla: Number.NEGATIVE_INFINITY,
+  };
 
   constructor(
     private readonly createContext: AudioContextFactory =
@@ -94,9 +39,7 @@ export class ProceduralSfxPlayer {
       return false;
     }
 
-    if (context.state === "suspended") {
-      void context.resume().catch(this.onError);
-    }
+    this.resumeContext(context);
     return true;
   }
 
@@ -113,25 +56,26 @@ export class ProceduralSfxPlayer {
     if (!context) {
       return;
     }
-    if (context.state === "suspended") {
-      void context.resume().catch(this.onError);
-    }
+    this.resumeContext(context);
     if (volumePercent === 0) {
       return;
     }
 
     const now = context.currentTime;
-    if (
-      cue === "weapon-fire" &&
-      now - this.lastWeaponFireAt < WEAPON_FIRE_MIN_INTERVAL_SECONDS
-    ) {
-      return;
-    }
-    if (cue === "weapon-fire") {
-      this.lastWeaponFireAt = now;
+    let profile: SfxCueProfile;
+    if (typeof cue === "string") {
+      profile = NON_WEAPON_CUE_PROFILES[cue];
+    } else {
+      if (
+        now - this.lastWeaponFireAt[cue.weaponType] <
+        WEAPON_FIRE_MIN_INTERVAL_SECONDS
+      ) {
+        return;
+      }
+      this.lastWeaponFireAt[cue.weaponType] = now;
+      profile = WEAPON_FIRE_PROFILES[cue.weaponType];
     }
 
-    const profile = CUE_PROFILES[cue];
     try {
       const oscillator = context.createOscillator();
       const gain = context.createGain();
@@ -153,6 +97,9 @@ export class ProceduralSfxPlayer {
       gain.connect(context.destination);
       oscillator.start(now);
       oscillator.stop(endTime);
+      for (const layer of profile.noiseLayers ?? []) {
+        this.playNoiseLayer(context, layer, now, volumePercent / 100);
+      }
     } catch (error) {
       this.onError(error);
     }
@@ -178,12 +125,57 @@ export class ProceduralSfxPlayer {
     }
     return this.context;
   }
-}
 
-function createBrowserAudioContext(): SfxAudioContext | null {
-  if (typeof window === "undefined" || typeof window.AudioContext !== "function") {
-    return null;
+  private resumeContext(context: SfxAudioContext): void {
+    if (context.state !== "suspended") {
+      return;
+    }
+
+    try {
+      void context.resume().catch(this.onError);
+    } catch (error) {
+      this.onError(error);
+    }
   }
 
-  return new window.AudioContext();
+  private playNoiseLayer(
+    context: SfxAudioContext,
+    layer: SfxNoiseLayerProfile,
+    now: number,
+    volumeScale: number,
+  ): void {
+    const startTime = now + layer.delaySeconds;
+    const endTime = startTime + layer.durationSeconds;
+    const bufferLength = Math.max(
+      1,
+      Math.ceil(context.sampleRate * layer.durationSeconds),
+    );
+    const buffer = context.createBuffer(
+      1,
+      bufferLength,
+      context.sampleRate,
+    );
+    const samples = buffer.getChannelData(0);
+    for (let index = 0; index < samples.length; index += 1) {
+      samples[index] = Math.random() * 2 - 1;
+    }
+
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    filter.type = layer.filterType;
+    filter.frequency.setValueAtTime(layer.filterFrequency, startTime);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(
+      layer.gain * volumeScale,
+      startTime + 0.002,
+    );
+    gain.gain.exponentialRampToValueAtTime(0.0001, endTime);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(context.destination);
+    source.start(startTime);
+    source.stop(endTime);
+  }
 }

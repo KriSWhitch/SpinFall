@@ -1,40 +1,13 @@
-import {
-  ATTACK_TRAVEL_SPEEDS,
-  WEAPON_CONFIGS,
-  type ScatterConfig,
-} from "../config/game-config";
-import type { CombatTarget } from "../entities/combat-target";
+import { ATTACK_TRAVEL_SPEEDS, WEAPON_CONFIGS } from "../config/game-config";
+import type { ScatterConfig } from "../config/game-config.types";
+import type { CombatTarget } from "../entities/combat-target.types";
 import { isEclipseObeliskTarget } from "../entities/combat-target";
 import { getRayCircleIntersectionDistance } from "./combat-geometry";
 import { normalizeAngleDegrees } from "./turret-angles";
-import type { RunPhase } from "./run-state";
-import type { WeaponAttackLaunch } from "./weapon-attack-launch";
-
-interface PelletTargetResult {
-  readonly target: CombatTarget | null;
-  readonly intersectionDistance: number;
-}
-
-function getPelletDirection(
-  bearingDeg: number,
-  config: ScatterConfig,
-  pelletIndex: number,
-): { directionX: number; directionY: number } {
-  const angleStep =
-    config.pelletCount === 1
-      ? 0
-      : config.sectorAngleDeg / (config.pelletCount - 1);
-  const offsetDeg =
-    config.pelletCount === 1
-      ? 0
-      : -config.sectorAngleDeg / 2 + angleStep * pelletIndex;
-  const angleRad =
-    (normalizeAngleDegrees(bearingDeg + offsetDeg) * Math.PI) / 180;
-  return {
-    directionX: Math.cos(angleRad),
-    directionY: Math.sin(angleRad),
-  };
-}
+import type { RunPhase } from "./run-state.types";
+import { getPelletDirection } from "./scatter-combat.helpers";
+import type { PelletTargetResult } from "./scatter-combat.types";
+import type { WeaponAttackLaunch } from "./weapon-attack-launch.types";
 
 export class ScatterCombatSystem {
   private cooldownRemainingMs = 0;

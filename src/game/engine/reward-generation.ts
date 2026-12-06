@@ -1,105 +1,9 @@
-import {
-  REWARD_RARITIES,
-  RUN_PROGRESSION_CONFIG,
-  type GlobalPerkType,
-  type RewardAffixInstance,
-  type RewardAffixTarget,
-  type RewardRarity,
-} from "../config/progression-config";
-import type { WeaponChipType, WeaponType } from "../config/game-config";
-import { rollRewardAffixes } from "./reward-affix-selection";
-import { sampleRandomValue, type RandomSource } from "./random-source";
-import { LOADOUT_STASH_CAPACITY, type LoadoutState } from "./loadout-state";
-import type { GlobalPerkStacks } from "./run-progression-state";
-
-type RewardBaseChoice =
-  | { readonly kind: "weapon"; readonly type: WeaponType }
-  | { readonly kind: "chip"; readonly type: WeaponChipType }
-  | { readonly kind: "global-perk"; readonly type: GlobalPerkType };
-
-export type RewardOption =
-  | {
-      readonly kind: "weapon";
-      readonly weaponType: WeaponType;
-      readonly rarity: RewardRarity;
-      readonly level: 1;
-      readonly affixes: readonly RewardAffixInstance[];
-      readonly delivery: RewardOptionDelivery;
-    }
-  | {
-      readonly kind: "chip";
-      readonly chipType: WeaponChipType;
-      readonly rarity: RewardRarity;
-      readonly affixes: readonly RewardAffixInstance[];
-      readonly delivery: RewardOptionDelivery;
-    }
-  | {
-      readonly kind: "global-perk";
-      readonly perkType: GlobalPerkType;
-      readonly rarity: RewardRarity;
-      readonly affixes: readonly RewardAffixInstance[];
-      readonly delivery: RewardOptionDelivery;
-    };
-
-export type RewardOptionDelivery =
-  | {
-      readonly kind: "stash";
-      readonly stashIndices: readonly number[];
-    }
-  | {
-      readonly kind: "direct-apply";
-      readonly targetSlotIndices: readonly number[];
-    }
-  | {
-      readonly kind: "replace-stash";
-      readonly stashIndices: readonly number[];
-    }
-  | { readonly kind: "global-perk" };
-
-export interface RewardOfferContext {
-  readonly loadout: LoadoutState;
-  readonly globalPerkStacks: Readonly<GlobalPerkStacks>;
-}
-
-export interface RewardOffer {
-  readonly options: readonly RewardOption[];
-}
-
-type RewardOptionFields =
-  | {
-      readonly kind: "weapon";
-      readonly weaponType: WeaponType;
-      readonly rarity: RewardRarity;
-      readonly level: 1;
-      readonly affixes: readonly RewardAffixInstance[];
-    }
-  | {
-      readonly kind: "chip";
-      readonly chipType: WeaponChipType;
-      readonly rarity: RewardRarity;
-      readonly affixes: readonly RewardAffixInstance[];
-    }
-  | {
-      readonly kind: "global-perk";
-      readonly perkType: GlobalPerkType;
-      readonly rarity: RewardRarity;
-      readonly affixes: readonly RewardAffixInstance[];
-    };
-
-const REWARD_BASE_CHOICES = [
-  { kind: "weapon", type: "gatling" },
-  { kind: "weapon", type: "scatter" },
-  { kind: "weapon", type: "railgun" },
-  { kind: "weapon", type: "tesla" },
-  { kind: "weapon", type: "amplifier" },
-  { kind: "chip", type: "damage" },
-  { kind: "chip", type: "attack-speed" },
-  { kind: "global-perk", type: "damage" },
-  { kind: "global-perk", type: "attack-speed" },
-  { kind: "global-perk", type: "range" },
-] as const satisfies readonly RewardBaseChoice[];
-
-const REWARD_OPTION_COUNT = 3;
+import { RUN_PROGRESSION_CONFIG } from "../config/progression-config";
+import { LOADOUT_STASH_CAPACITY } from "../loadout/loadout.constants";
+import { REWARD_BASE_CHOICES, REWARD_OPTION_COUNT } from "./reward-generation.constants";
+import { areAffixSetsEqual, generateRewardOption, sampleIndex } from "./reward-generation.helpers";
+import type { RewardOffer, RewardOfferContext, RewardOption, RewardOptionDelivery, RewardOptionFields } from "./reward-generation.types";
+import type { RandomSource } from "./random-source.types";
 
 export function generateRewardOffer(
   random: RandomSource,
@@ -137,40 +41,6 @@ export function generateRewardOffer(
   return {
     options,
   };
-}
-
-function generateRewardOption(
-  choice: RewardBaseChoice,
-  random: RandomSource,
-): RewardOptionFields {
-  const rarity = rollRewardRarity(random);
-  const target = getAffixTarget(choice, rarity);
-  const affixes = rollRewardAffixes(target, rarity, random);
-
-  switch (choice.kind) {
-    case "weapon":
-      return {
-        kind: "weapon",
-        weaponType: choice.type,
-        rarity,
-        level: 1,
-        affixes,
-      };
-    case "chip":
-      return {
-        kind: "chip",
-        chipType: choice.type,
-        rarity,
-        affixes,
-      };
-    case "global-perk":
-      return {
-        kind: "global-perk",
-        perkType: choice.type,
-        rarity,
-        affixes,
-      };
-  }
 }
 
 export function getRewardOptionDelivery(
@@ -223,58 +93,4 @@ export function getRewardOptionDelivery(
       (_, index) => index,
     ),
   };
-}
-
-function getAffixTarget(
-  choice: RewardBaseChoice,
-  rarity: RewardRarity,
-): RewardAffixTarget {
-  switch (choice.kind) {
-    case "weapon":
-      return { category: "weapon", type: choice.type, rarity };
-    case "chip":
-      return { category: "chip", type: choice.type };
-    case "global-perk":
-      return { category: "global-perk", type: choice.type };
-  }
-}
-
-function rollRewardRarity(random: RandomSource): RewardRarity {
-  const totalWeight = REWARD_RARITIES.reduce(
-    (total, rarity) => total + RUN_PROGRESSION_CONFIG.rarityWeights[rarity],
-    0,
-  );
-  let roll = sampleRandomValue(random) * totalWeight;
-
-  for (const rarity of REWARD_RARITIES) {
-    const weight = RUN_PROGRESSION_CONFIG.rarityWeights[rarity];
-    if (roll < weight) {
-      return rarity;
-    }
-    roll -= weight;
-  }
-
-  return REWARD_RARITIES[REWARD_RARITIES.length - 1];
-}
-
-function sampleIndex(random: RandomSource, length: number): number {
-  return Math.min(
-    Math.floor(sampleRandomValue(random) * length),
-    length - 1,
-  );
-}
-
-function areAffixSetsEqual(
-  first: readonly RewardAffixInstance[],
-  second: readonly RewardAffixInstance[],
-): boolean {
-  return (
-    first.length === second.length &&
-    first.every((affix) =>
-      second.some(
-        (candidate) =>
-          candidate.id === affix.id && candidate.tier === affix.tier,
-      ),
-    )
-  );
 }

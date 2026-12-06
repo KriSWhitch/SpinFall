@@ -1,5 +1,5 @@
 import { Conductor } from "../entities/conductor";
-import type { EnemyState } from "../entities/enemy-state";
+import type { EnemyState } from "../entities/enemy-state.types";
 
 export class ConductorAuraSystem {
   getMovementSpeedMultiplier(

@@ -1,22 +1,13 @@
 import { CORE_CONFIG } from "../config/game-config";
-import type { ArenaEventConfig } from "../config/arena-event-config";
+import type { ArenaEventConfig } from "../config/arena-event-config.types";
 import { EclipseObelisk } from "../entities/eclipse-obelisk";
-import type { ArenaEclipseRenderState } from "./canvas-renderer";
-
-const ARENA_RADIUS_RATIO = 0.46;
-const BOSS_RADIUS = 20;
-const OBELISK_ANGLES_RAD = [
-  -Math.PI / 4,
-  Math.PI / 4,
-  (3 * Math.PI) / 4,
-  (5 * Math.PI) / 4,
-] as const;
-
-type EclipseEncounterStatus =
-  | "inactive"
-  | "active"
-  | "completed"
-  | "breached";
+import type { ArenaEclipseRenderState } from "../arena/arena-render-state.types";
+import {
+  ARENA_RADIUS_RATIO,
+  BOSS_RADIUS,
+  OBELISK_ANGLES_RAD,
+} from "./eclipse-encounter.constants";
+import type { EclipseEncounterStatus } from "./eclipse-encounter.types";
 
 export class EclipseEncounter {
   private status: EclipseEncounterStatus = "inactive";

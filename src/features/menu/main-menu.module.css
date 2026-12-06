@@ -1,0 +1,74 @@
+.shell {
+  scrollbar-color: rgba(103, 232, 249, 0.32) transparent;
+  scrollbar-width: thin;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(8, 145, 178, 0.16), transparent 48%),
+    linear-gradient(rgba(103, 232, 249, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.025) 1px, transparent 1px),
+    var(--background);
+  background-size: auto, 40px 40px, 40px 40px, auto;
+}
+
+.shell::-webkit-scrollbar {
+  width: 8px;
+}
+
+.shell::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shell::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(103, 232, 249, 0.32);
+  background-clip: padding-box;
+}
+
+.panel {
+  border: 1px solid rgba(103, 232, 249, 0.24);
+  background: rgba(7, 17, 28, 0.88);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.48),
+    inset 0 0 40px rgba(8, 145, 178, 0.055);
+}
+
+.title {
+  text-shadow: 0 0 30px rgba(103, 232, 249, 0.24);
+}
+
+.primary {
+  color: #041318;
+  background: #67e8f9;
+}
+
+.primary:hover:not(:disabled) {
+  border-color: #cffafe;
+  color: #041318;
+  background: #a5f3fc;
+}
+
+@media (max-height: 480px) {
+  .shell.compact {
+    padding: 12px 24px;
+  }
+
+  .panel.compact {
+    gap: 8px;
+    padding: 14px 20px;
+  }
+
+  .panel.compact .title {
+    font-size: clamp(30px, 7vw, 42px);
+  }
+
+  .shell.compact .actions {
+    gap: 6px;
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 480px) {
+  .shell.compact {
+    padding: 12px;
+  }
+}

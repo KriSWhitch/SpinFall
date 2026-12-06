@@ -1,63 +1,25 @@
 import type { Bastion } from "../entities/bastion";
-import {
-  isEclipseObeliskTarget,
-  type CombatTarget,
-} from "../entities/combat-target";
+import { isEclipseObeliskTarget } from "../entities/combat-target";
+import type { CombatTarget } from "../entities/combat-target.types";
 import { applyWeaponDamage } from "./damage-resolution";
 import {
   advanceMovingAttack,
   createMovingAttackState,
   findSweptAttackCollisions,
-  type AttackPoint,
-  type MovingAttackState,
-  type MovingEnemyBounds,
 } from "./attack-motion";
-import type { WeaponAttackRenderState } from "./canvas-renderer";
-import {
-  getUnitAttackDirection,
-  type WeaponAttackLaunch,
-} from "./weapon-attack-launch";
-
-interface ActiveAttackBase {
-  readonly id: string;
-  readonly slotIndex: number;
-  readonly source: AttackPoint;
-  readonly endpoint: AttackPoint;
-  readonly initialRange: number;
-  readonly motion: MovingAttackState;
-}
-
-type ActiveProjectile = ActiveAttackBase & {
-  readonly kind: "projectile";
-  readonly weaponType: "gatling" | "scatter";
-  readonly damage: number;
-};
-
-type ActiveRailgunBeam = ActiveAttackBase & {
-  readonly kind: "railgun";
-  readonly weaponType: "railgun";
-  readonly damage: number;
-  readonly maxHits: number;
-  readonly damageRetention: number;
-  readonly hitTargetIds: readonly string[];
-  readonly hitsApplied: number;
-};
-
-type ActiveTeslaLink = ActiveAttackBase & {
-  readonly kind: "tesla";
-  readonly weaponType: "tesla";
-  readonly targetId: string;
-  readonly damage: number;
-  readonly damageRetention: number;
-  readonly jumpDistance: number;
-  readonly jumpsRemaining: number;
-  readonly hitTargetIds: readonly string[];
-};
-
-export type ActiveWeaponAttack =
-  | ActiveProjectile
-  | ActiveRailgunBeam
-  | ActiveTeslaLink;
+import type {
+  AttackPoint,
+  MovingAttackState,
+  MovingEnemyBounds,
+} from "./attack-motion.types";
+import type { WeaponAttackRenderState } from "../arena/arena-render-state.types";
+import { getUnitAttackDirection } from "./weapon-attack-launch";
+import type { WeaponAttackLaunch } from "./weapon-attack-launch.types";
+import type {
+  ActiveProjectile,
+  ActiveTeslaLink,
+  ActiveWeaponAttack,
+} from "./active-weapon-attacks.types";
 
 export function createActiveWeaponAttacks(
   launch: WeaponAttackLaunch,

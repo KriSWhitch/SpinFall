@@ -1,29 +1,25 @@
+import { SPAWN_SCHEDULE_CONFIG } from "../config/game-config";
+import type { SpawnableEnemyType, SpawnScheduleConfig } from "../config/game-config.types";
+import type { EnemyState } from "../entities/enemy-state.types";
 import {
-  SPAWN_SCHEDULE_CONFIG,
-  type EnemyType,
-  type SpawnableEnemyType,
-  type SpawnIntervalCheckpoint,
-  type SpawnScheduleConfig,
-} from "../config/game-config";
-import { Bastion } from "../entities/bastion";
-import { Conductor } from "../entities/conductor";
-import type { EnemyState } from "../entities/enemy-state";
-import { Phaser } from "../entities/phaser";
-import { Splitter } from "../entities/splitter";
-import { Swarmer } from "../entities/swarmer";
-import { Tank } from "../entities/tank";
-import {
-  ALL_SPAWNABLE_ENEMY_TYPES,
   getEnemySpawnWeights,
   getUnlockedEnemyTypesAt,
   selectEnemyType,
-  type EnemySpawnPressure,
 } from "./enemy-spawn-selection";
+import { ALL_SPAWNABLE_ENEMY_TYPES } from "./enemy-spawn-selection.constants";
+import type { EnemySpawnPressure } from "./enemy-spawn-selection.types";
+import { sampleRandomValue } from "./random-source";
+import type { RandomSource } from "./random-source.types";
+import { SPAWN_ARENA_RADIUS_RATIO } from "./enemy-spawner.constants";
 import {
-  sampleRandomValue,
-  type RandomSource,
-} from "./random-source";
-import type { RunPhase } from "./run-state";
+  createEnemy,
+  getSpawnIntervalAt,
+  isEliteType,
+  isValidIntervalCheckpoints,
+  validateSpawnIntervalPacing,
+} from "./enemy-spawner.helpers";
+import type { SpawnIntervalPacing } from "./enemy-spawner.types";
+import type { RunPhase } from "./run-state.types";
 
 export class EnemySpawner {
   private elapsedRunMs = 0;
@@ -49,6 +45,16 @@ export class EnemySpawner {
       schedule.minimumIntervalMs > schedule.initialIntervalMs ||
       !Number.isFinite(schedule.rampDurationMs) ||
       schedule.rampDurationMs <= 0 ||
+      (schedule.earlyIntervalEasing !== undefined &&
+        (!Number.isFinite(schedule.earlyIntervalEasing.intervalMultiplier) ||
+          schedule.earlyIntervalEasing.intervalMultiplier < 1 ||
+          !Number.isSafeInteger(
+            schedule.earlyIntervalEasing.holdThroughMs,
+          ) ||
+          schedule.earlyIntervalEasing.holdThroughMs < 0 ||
+          !Number.isSafeInteger(schedule.earlyIntervalEasing.taperEndMs) ||
+          schedule.earlyIntervalEasing.taperEndMs <=
+            schedule.earlyIntervalEasing.holdThroughMs)) ||
       (schedule.intervalCheckpoints !== undefined &&
         !isValidIntervalCheckpoints(schedule.intervalCheckpoints))
     ) {
@@ -189,123 +195,10 @@ export class EnemySpawner {
   ): EnemyState {
     const sample = sampleRandomValue(this.random);
     const angle = sample * Math.PI * 2;
-    const radius = Math.min(width, height) * 0.46;
+    const radius = Math.min(width, height) * SPAWN_ARENA_RADIUS_RATIO;
     const id = `${type}-${this.nextEnemyId++}`;
     const x = width / 2 + Math.cos(angle) * radius;
     const y = height / 2 + Math.sin(angle) * radius;
     return createEnemy(type, id, x, y, this.random);
-  }
-}
-
-export function getSpawnIntervalAt(
-  elapsedMs: number,
-  schedule: SpawnScheduleConfig,
-): number {
-  if (!Number.isFinite(elapsedMs) || elapsedMs < 0) {
-    throw new RangeError("Elapsed run time must be finite and non-negative.");
-  }
-
-  const checkpoints = schedule.intervalCheckpoints;
-  if (!checkpoints) {
-    const progress = Math.min(elapsedMs / schedule.rampDurationMs, 1);
-    return (
-      schedule.initialIntervalMs +
-      (schedule.minimumIntervalMs - schedule.initialIntervalMs) * progress
-    );
-  }
-
-  if (elapsedMs <= checkpoints[0].elapsedMs) {
-    return checkpoints[0].intervalMs;
-  }
-  for (let index = 1; index < checkpoints.length; index += 1) {
-    const current = checkpoints[index];
-    if (elapsedMs <= current.elapsedMs) {
-      const previous = checkpoints[index - 1];
-      const progress =
-        (elapsedMs - previous.elapsedMs) /
-        (current.elapsedMs - previous.elapsedMs);
-      return (
-        previous.intervalMs +
-        (current.intervalMs - previous.intervalMs) * progress
-      );
-    }
-  }
-
-  return checkpoints[checkpoints.length - 1].intervalMs;
-}
-
-function isValidIntervalCheckpoints(
-  checkpoints: readonly SpawnIntervalCheckpoint[],
-): boolean {
-  return (
-    checkpoints.length >= 2 &&
-    checkpoints[0].elapsedMs === 0 &&
-    checkpoints.every(
-      (checkpoint, index) =>
-        Number.isSafeInteger(checkpoint.elapsedMs) &&
-        checkpoint.elapsedMs >= 0 &&
-        Number.isSafeInteger(checkpoint.intervalMs) &&
-        checkpoint.intervalMs > 0 &&
-        (index === 0 ||
-          (checkpoint.elapsedMs > checkpoints[index - 1].elapsedMs &&
-            checkpoint.intervalMs <= checkpoints[index - 1].intervalMs)),
-    )
-  );
-}
-
-export interface SpawnIntervalPacing {
-  readonly intervalMultiplier?: number;
-  readonly intervalOverrideMs?: number;
-}
-
-function validateSpawnIntervalPacing(pacing: SpawnIntervalPacing): void {
-  if (
-    pacing.intervalMultiplier !== undefined &&
-    (!Number.isFinite(pacing.intervalMultiplier) ||
-      pacing.intervalMultiplier <= 0)
-  ) {
-    throw new RangeError("Spawn interval multiplier must be positive and finite.");
-  }
-  if (
-    pacing.intervalOverrideMs !== undefined &&
-    (!Number.isFinite(pacing.intervalOverrideMs) ||
-      pacing.intervalOverrideMs <= 0)
-  ) {
-    throw new RangeError("Spawn interval override must be positive and finite.");
-  }
-  if (
-    pacing.intervalMultiplier !== undefined &&
-    pacing.intervalOverrideMs !== undefined
-  ) {
-    throw new RangeError(
-      "Spawn interval pacing cannot use a multiplier and an override together.",
-    );
-  }
-}
-
-function isEliteType(type: EnemyType): boolean {
-  return type === "conductor" || type === "phaser" || type === "bastion";
-}
-
-function createEnemy(
-  type: SpawnableEnemyType,
-  id: string,
-  x: number,
-  y: number,
-  random: () => number,
-): EnemyState {
-  switch (type) {
-    case "swarmer":
-      return new Swarmer(id, x, y);
-    case "tank":
-      return new Tank(id, x, y);
-    case "splitter":
-      return new Splitter(id, x, y);
-    case "conductor":
-      return new Conductor(id, x, y);
-    case "phaser":
-      return new Phaser(id, x, y, undefined, undefined, random);
-    case "bastion":
-      return new Bastion(id, x, y);
   }
 }

@@ -1,7 +1,6 @@
 import type { EclipseObelisk } from "./eclipse-obelisk";
-import type { EnemyState } from "./enemy-state";
-
-export type CombatTarget = EnemyState | EclipseObelisk;
+import type { EnemyState } from "./enemy-state.types";
+import type { CombatTarget } from "./combat-target.types";
 
 export function isEclipseObeliskTarget(
   target: CombatTarget,

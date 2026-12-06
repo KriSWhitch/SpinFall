@@ -1,18 +1,11 @@
+import { CORE_CONFIG, ENEMY_CONFIGS, PHASER_BEHAVIOR_CONFIG } from "../config/game-config";
+import type { EnemyConfig, PhaserBehaviorConfig } from "../config/game-config.types";
+import { moveEnemyTowardCore } from "./enemy-state.helpers";
+import type { CorePosition, EnemyState } from "./enemy-state.types";
 import {
-  CORE_CONFIG,
-  ENEMY_CONFIGS,
-  PHASER_BEHAVIOR_CONFIG,
-  type EnemyConfig,
-  type PhaserBehaviorConfig,
-} from "../config/game-config";
-import {
-  moveEnemyTowardCore,
-  type CorePosition,
-  type EnemyState,
-} from "./enemy-state";
-
-const ARENA_RADIUS_RATIO = 0.46;
-const LANDING_ATTEMPT_LIMIT = 32;
+  PHASER_ARENA_RADIUS_RATIO,
+  PHASER_LANDING_ATTEMPT_LIMIT,
+} from "./phaser.constants";
 
 export class Phaser implements EnemyState {
   readonly type = "phaser";
@@ -138,7 +131,7 @@ export class Phaser implements EnemyState {
   }
 
   private getMaximumDisplacement(width: number, height: number): number {
-    const arenaRadius = Math.min(width, height) * ARENA_RADIUS_RATIO;
+    const arenaRadius = Math.min(width, height) * PHASER_ARENA_RADIUS_RATIO;
     return Math.min(
       arenaRadius * this.teleportConfig.maxArenaRadiusRatio,
       this.teleportConfig.maxDistance,
@@ -153,7 +146,7 @@ export class Phaser implements EnemyState {
   ): CorePosition | null {
     const arenaCenterX = width / 2;
     const arenaCenterY = height / 2;
-    const arenaRadius = Math.min(width, height) * ARENA_RADIUS_RATIO;
+    const arenaRadius = Math.min(width, height) * PHASER_ARENA_RADIUS_RATIO;
     const minimumCoreDistance =
       Math.min(width, height) * CORE_CONFIG.radiusRatio + this.config.radius;
     const maximumCoreDistance = arenaRadius - this.config.radius;
@@ -161,7 +154,11 @@ export class Phaser implements EnemyState {
       return null;
     }
 
-    for (let attempt = 0; attempt < LANDING_ATTEMPT_LIMIT; attempt += 1) {
+    for (
+      let attempt = 0;
+      attempt < PHASER_LANDING_ATTEMPT_LIMIT;
+      attempt += 1
+    ) {
       const angleOffset =
         (this.randomSample() - 0.5) *
         this.teleportConfig.warningSectorAngleDeg;

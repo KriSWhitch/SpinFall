@@ -1,4 +1,4 @@
-export type RandomSource = () => number;
+import type { RandomSource } from "./random-source.types";
 
 export function sampleRandomValue(random: RandomSource): number {
   const sample = random();

@@ -1,0 +1,40 @@
+.dialog {
+  border: 1px solid rgba(103, 232, 249, 0.32);
+  background: rgba(5, 14, 23, 0.98);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.option {
+  border: 1px solid rgba(120, 153, 180, 0.2);
+  background: rgba(11, 25, 39, 0.84);
+}
+
+.option[data-selected="true"] {
+  border-color: rgba(103, 232, 249, 0.8);
+  box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.18);
+}
+
+.rarity {
+  color: #b7c8d4;
+}
+
+.rarity[data-rarity="uncommon"] {
+  color: #86efac;
+}
+
+.rarity[data-rarity="rare"] {
+  color: #7dd3fc;
+}
+
+.rarity[data-rarity="epic"] {
+  color: #c4b5fd;
+}
+
+.rarity[data-rarity="legendary"] {
+  color: #fbbf24;
+}
+
+.deliveryPanel,
+.footer {
+  border-top: 1px solid rgba(120, 153, 180, 0.16);
+}

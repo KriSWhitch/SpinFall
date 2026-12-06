@@ -1,0 +1,74 @@
+.statusPill {
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  color: #d7e5ed;
+}
+
+.statusDot {
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+}
+
+.statusPill[data-phase="paused"] .statusDot {
+  background: #fbbf24;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
+}
+
+.statusPill[data-phase="ended"] .statusDot {
+  background: #fb7185;
+  box-shadow: 0 0 12px rgba(251, 113, 133, 0.7);
+}
+
+.corePerkTooltip {
+  border: 1px solid rgba(103, 232, 249, 0.32);
+  color: #d6e8f1;
+  background: rgba(4, 14, 23, 0.92);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+.corePerkTooltip > strong {
+  color: #a5f3fc;
+}
+
+.corePerkTooltip li > strong {
+  color: #e0fbff;
+}
+
+.corePerkTooltip li > span,
+.corePerkTooltip li li {
+  color: #b7c8d4;
+}
+
+@media (min-width: 641px) and (max-height: 480px) {
+  .landscapeHeader {
+    min-height: 60px;
+    gap: 8px;
+    padding: 6px 12px;
+  }
+
+  .landscapePill,
+  .landscapeMetrics,
+  .landscapeActions {
+    flex-shrink: 0;
+  }
+
+  .landscapeMetrics {
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .landscapeValue {
+    white-space: nowrap;
+  }
+
+  .landscapeActions {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .landscapeHeader .landscapeControl {
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}

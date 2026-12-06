@@ -8,7 +8,7 @@ This repository is also a **demonstration project for learning OpenSpec**. Its f
 
 <!-- Add a gameplay video or GIF here when one is available. -->
 
-**GitHub Pages release in preparation.** A live demo link will be added after the first successful deployment.
+**Live demo:** [Play SpinFall](https://kriswhitch.github.io/SpinFall/)
 
 ## ✨ Highlights
 
@@ -96,7 +96,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 SpinFall can be hosted as a static site for free. Gameplay runs entirely in the browser and does not need a backend. The [Pages workflow](./.github/workflows/deploy-pages.yml) builds the site for the `/SpinFall/` project path and deploys it after pushes to `main` or a manual workflow run.
 
-Before the first deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow reports a failure if Pages is not configured. The live demo link will be added here after deployment succeeds.
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow reports a failure if Pages is not configured. The live game is published at the [SpinFall project site](https://kriswhitch.github.io/SpinFall/).
 
 To build the static export locally:
 

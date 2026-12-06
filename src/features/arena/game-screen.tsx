@@ -18,6 +18,7 @@ export function GameScreen({
   initialLoadout,
   testScenario,
   onExitTestArena,
+  onReturnToMainMenu,
 }: GameScreenProps) {
   const sfxVolume = useSyncExternalStore(
     subscribeToSfxVolumePreference,
@@ -42,7 +43,7 @@ export function GameScreen({
         initialLoadout={resolvedInitialLoadout}
         testScenario={testScenario}
         onExitTestArena={onExitTestArena}
-        onReturnToMainMenu={onExitTestArena}
+        onReturnToMainMenu={onReturnToMainMenu ?? onExitTestArena}
         onReplay={() => setTestReplayKey((key) => key + 1)}
         sfxVolume={sfxVolume}
         onSfxVolumeChange={handleSfxVolumeChange}

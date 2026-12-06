@@ -14,6 +14,7 @@ export function RunSettingsPanel({
   onRequestRestart,
   onConfirmRestart,
   onVolumeChange,
+  onReturnToMainMenu,
 }: RunSettingsPanelProps) {
   return (
     <section
@@ -81,6 +82,20 @@ export function RunSettingsPanel({
             onClick={onRequestRestart}
           >
             Restart Run
+          </button>
+        </div>
+      )}
+      {onReturnToMainMenu && (
+        <div className="grid gap-2.5">
+          <p className="m-0 text-[12px] leading-[1.6] text-[var(--muted)]">
+            Leave this run and discard its current state.
+          </p>
+          <button
+            className={`${controls.pauseButton} min-h-11 w-full px-3 py-2`}
+            type="button"
+            onClick={onReturnToMainMenu}
+          >
+            Return to Main Menu
           </button>
         </div>
       )}

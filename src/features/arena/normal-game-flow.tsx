@@ -41,6 +41,13 @@ export function NormalGameFlow({
     return () => window.removeEventListener("keydown", handleMenuEscape);
   }, [isArenaVisible, isGuideOpen]);
 
+  const returnToMainMenu = (): void => {
+    setPreparedLoadout(initialLoadout);
+    setIsGuideOpen(false);
+    setMenuOptionsOpen(false);
+    setIsArenaVisible(false);
+  };
+
   if (!isArenaVisible) {
     return (
       <>
@@ -77,7 +84,7 @@ export function NormalGameFlow({
       mode="normal"
       initialLoadout={preparedLoadout}
       onPreparedLoadoutChange={setPreparedLoadout}
-      onReturnToMainMenu={() => setIsArenaVisible(false)}
+      onReturnToMainMenu={returnToMainMenu}
       onReplay={() => setReplayKey((key) => key + 1)}
       sfxVolume={sfxVolume}
       onSfxVolumeChange={onSfxVolumeChange}

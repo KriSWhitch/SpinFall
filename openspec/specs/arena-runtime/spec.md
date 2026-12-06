@@ -36,7 +36,7 @@ The game interface SHALL receive infrequent semantic events and a HUD snapshot n
 - **THEN** the interface receives the corresponding state-transition event
 
 ### Requirement: Navigate Between the Main Menu and a Ready Run
-The game SHALL provide a main menu whose New Run action opens a ready arena without starting simulation time or requiring a difficulty selection.
+The game SHALL provide a main menu whose New Run action opens a ready arena without starting simulation time or requiring a difficulty selection, and whose Guide action opens the player Guide without advancing a run.
 
 #### Scenario: Start a new run from the main menu
 - **WHEN** the player selects New Run
@@ -49,6 +49,14 @@ The game SHALL provide a main menu whose New Run action opens a ready arena with
 #### Scenario: Start without selecting a difficulty
 - **WHEN** the player selects New Run from the main menu
 - **THEN** the game proceeds to Ready without presenting a difficulty selector
+
+#### Scenario: Open the Guide from the main menu
+- **WHEN** the player selects Guide from the main menu
+- **THEN** the player Guide opens without starting or advancing an arena simulation
+
+#### Scenario: Return from the Guide
+- **WHEN** the player closes the Guide
+- **THEN** the game returns to the main menu without starting or advancing an arena simulation
 
 ### Requirement: Open and Close Options with Escape
 The Options panel SHALL be available from the main menu and through `Escape` during a run. Opening it during active play SHALL pause the simulation, and the panel's options SHALL be arranged vertically.

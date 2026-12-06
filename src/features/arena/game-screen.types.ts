@@ -9,6 +9,7 @@ export interface GameScreenProps {
   readonly initialLoadout?: LoadoutState;
   readonly testScenario?: ArenaTestScenario;
   readonly onExitTestArena?: () => void;
+  readonly onReturnToMainMenu?: () => void;
 }
 
 export interface NormalGameFlowProps {

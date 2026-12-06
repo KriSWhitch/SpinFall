@@ -11,4 +11,5 @@ export interface RunSettingsPanelProps {
   readonly onRequestRestart: () => void;
   readonly onConfirmRestart: () => void;
   readonly onVolumeChange: (volume: number) => void;
+  readonly onReturnToMainMenu?: () => void;
 }

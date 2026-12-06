@@ -482,6 +482,17 @@ export function ArenaSessionScreen({
     handleCloseSettings();
   };
 
+  const handleOpenTestScenarios = (): void => {
+    if (!onExitTestArena) {
+      return;
+    }
+    if (sessionRef.current?.runState.phase === "running") {
+      sessionRef.current.pause();
+    }
+    handleCloseSettings();
+    onExitTestArena();
+  };
+
   const handleConfirmRestart = (): void => {
     if (!restartRunRef.current()) {
       setSettingsNotice("Restart is not available in the current run state.");
@@ -1241,7 +1252,7 @@ export function ArenaSessionScreen({
           onTogglePause={togglePause}
           onOpenSettings={handleOpenSettings}
           onContinueFromSettings={handleContinueFromSettings}
-          onExitTestArena={onExitTestArena}
+          onExitTestArena={handleOpenTestScenarios}
           onReturnToMainMenu={onReturnToMainMenu}
         />
 
@@ -1383,6 +1394,7 @@ export function ArenaSessionScreen({
             onRequestRestart={handleRequestRestart}
             onConfirmRestart={handleConfirmRestart}
             onVolumeChange={onSfxVolumeChange}
+            onReturnToMainMenu={onReturnToMainMenu}
           />
         )}
 

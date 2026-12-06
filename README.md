@@ -6,7 +6,7 @@ This repository is also a **demonstration project for learning OpenSpec**. Its f
 
 ## 📺 Demo
 
-**Live demo:** [Play SpinFall](https://kriswhitch.github.io/SpinFall/)
+**Play in your browser:** [SpinFall](https://kriswhitch.github.io/SpinFall/)
 
 <details>
 <summary><b>Click here to see a gameplay video</b></summary>

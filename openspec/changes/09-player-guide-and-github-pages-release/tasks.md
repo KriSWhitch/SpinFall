@@ -8,11 +8,11 @@
 
 ## 2. Static Export and GitHub Pages
 
-- [x] 2.1 Add a conditional Pages build mode with the `/Spinfall` base path and static-export-compatible Next.js settings; verify the existing local build and start workflow still works and the Pages export completes.
+- [x] 2.1 Add a conditional Pages build mode with the case-correct `/SpinFall` base path and static-export-compatible Next.js settings; verify local builds, exported route URLs, and case-sensitive asset paths.
 - [x] 2.2 Add a GitHub Actions Pages workflow that publishes only the generated static export with the required deployment permissions; verify the workflow builds and uploads the expected `out` artifact.
 - [ ] 2.3 Verify the deployed home and `/test-arena/` routes, direct refresh, asset loading, and client-side gameplay; confirm workflow failures are visible when Pages is not enabled.
 
 ## 3. README and Release Information
 
-- [x] 3.1 Update the existing README with the Guide, concise enemy roles, and GitHub Pages hosting/build notes; verify all repository links and documented local commands remain valid.
+- [x] 3.1 Update the existing README with the Guide, concise enemy roles, and GitHub Pages hosting/build notes; verify the canonical repository paths, project-site URL, and documented local commands.
 - [ ] 3.2 Add the live demo URL only after a successful Pages deployment; verify it opens the game at the repository project-site path.

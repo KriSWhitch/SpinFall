@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   ...(isStaticExport
     ? {
         output: "export" as const,
-        basePath: "/Spinfall",
+        basePath: "/SpinFall",
         distDir: "out",
         trailingSlash: true,
       }

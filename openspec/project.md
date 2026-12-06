@@ -2,7 +2,7 @@
 
 ## Product
 
-**SpinFall** is a browser-based 2D survival roguelike centered on a stationary core tower in an arena. The player rotates a six-slot revolver platform while its installed modules automatically defend the arena. `Spinfall` is the repository name, not a separate game title.
+**SpinFall** is a browser-based 2D survival roguelike centered on a stationary core tower in an arena. The player rotates a six-slot revolver platform while its installed modules automatically defend the arena. `SpinFall` is the repository name, not a separate game title.
 
 The goal is to deliver a visually coherent, playable MVP incrementally. The “two days” target is a prioritization constraint, not a guaranteed schedule. Prioritize responsive controls and a clear core loop; add further content through separate OpenSpec changes.
 

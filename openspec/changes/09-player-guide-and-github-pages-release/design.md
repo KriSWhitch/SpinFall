@@ -39,7 +39,7 @@ Keep the Back to Menu action full-width at the top of the Guide panel. Use sente
 
 ### Make the Pages build an explicit static-export mode
 
-Keep the current local Next.js server build as the default. Enable `output: "export"` only for the GitHub Pages build, using a dedicated build environment flag. In that mode, disable Cache Components and Partial Prefetching, which are not supported for static exports, and set the project-site base path to `/Spinfall`. Emit slash-terminated route directories so GitHub Pages can serve and refresh `/test-arena/` as a static route.
+Keep the current local Next.js server build as the default. Enable `output: "export"` only for the GitHub Pages build, using a dedicated build environment flag. In that mode, disable Cache Components and Partial Prefetching, which are not supported for static exports, and set the case-sensitive project-site base path to `/SpinFall`, matching the repository name. Emit slash-terminated route directories so GitHub Pages can serve and refresh `/test-arena/` as a static route.
 
 This avoids changing the existing `npm run build` / `npm run start` local workflow. A permanent static-only configuration was considered, but it would remove the current Node-hosted production workflow even for local use.
 
@@ -54,7 +54,7 @@ Retain the current overview, highlights, controls, technology, local setup, vali
 ## Risks / Trade-offs
 
 - **Static export could expose a request-time Next.js dependency not found during initial inspection** → Build with the Pages mode in CI and resolve any export errors before publishing.
-- **The project-site prefix could break internal navigation or assets** → Test the home page and `/test-arena/` route, including direct refresh, with the `/Spinfall` base path.
+- **The project-site prefix could break internal navigation or assets** → Test the home page and `/test-arena/` route, including direct refresh and case-sensitive asset paths, with the `/SpinFall` base path.
 - **Repository Pages may not be enabled for Actions deployment** → Document the one-time repository Pages setting and make workflow failures visible instead of reporting a false successful publish.
 - **Profile previews may drift from arena visuals** → Reuse the same palette and geometric identity where practical, and validate every profile against its in-arena counterpart.
 

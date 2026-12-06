@@ -84,8 +84,8 @@ The roadmap is planning context, not blanket approval for future work. Changes a
 Requirements: **Node.js 20.9 or newer** and **npm**.
 
 ```bash
-git clone https://github.com/KriSWhitch/Spinfall.git
-cd Spinfall
+git clone https://github.com/KriSWhitch/SpinFall.git
+cd SpinFall
 npm install
 npm run dev
 ```
@@ -94,7 +94,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## 🌐 GitHub Pages
 
-SpinFall can be hosted as a static site for free. Gameplay runs entirely in the browser and does not need a backend. The [Pages workflow](./.github/workflows/deploy-pages.yml) builds the site for the `/Spinfall/` project path and deploys it after pushes to `main` or a manual workflow run.
+SpinFall can be hosted as a static site for free. Gameplay runs entirely in the browser and does not need a backend. The [Pages workflow](./.github/workflows/deploy-pages.yml) builds the site for the `/SpinFall/` project path and deploys it after pushes to `main` or a manual workflow run.
 
 Before the first deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow reports a failure if Pages is not configured. The live demo link will be added here after deployment succeeds.
 

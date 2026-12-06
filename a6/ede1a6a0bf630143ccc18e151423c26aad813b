@@ -1,0 +1,29 @@
+README.md
+  s_75e3d6c92ec50a::t_cb4eef5f1c5643 11,99
+openspec/changes/09-player-guide-and-github-pages-release/tasks.md
+  s_3fcdbb5ff1b8a9::t_39e1e759f30e8f 13,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "a6ede1a6a0bf630143ccc18e151423c26aad813b",
+  "prompts": {},
+  "sessions": {
+    "s_3fcdbb5ff1b8a9": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "69b99710-7fc1-45d0-9fee-ecc393f00835",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    },
+    "s_75e3d6c92ec50a": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3adb88b8-f718-4eab-bce7-84d9a6fc14f6",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+next.config.ts
+  s_6c8686894a4224::t_16c67f86c2c98f 11
+README.md
+  s_75e3d6c92ec50a::t_b4cd90651cb823 87-88,97
+openspec/changes/09-player-guide-and-github-pages-release/design.md
+  s_3fcdbb5ff1b8a9::t_382959fb2ddd9d 42,57
+openspec/changes/09-player-guide-and-github-pages-release/tasks.md
+  s_3fcdbb5ff1b8a9::t_b39df8060098c0 11,17
+openspec/project.md
+  s_6c8686894a4224::t_8ff64c80ac3e9d 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "5386ff28735d1b9ca9ba5337907562148214426f",
+  "prompts": {},
+  "sessions": {
+    "s_3fcdbb5ff1b8a9": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "69b99710-7fc1-45d0-9fee-ecc393f00835",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    },
+    "s_6c8686894a4224": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "2ece583d-4e25-4801-8b61-665e750f9923",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    },
+    "s_75e3d6c92ec50a": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3adb88b8-f718-4eab-bce7-84d9a6fc14f6",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    }
+  }
+}

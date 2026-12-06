@@ -1,0 +1,553 @@
+next.config.ts
+  s_6c8686894a4224::t_6066918b968fe1 3-4,6-15
+openspec/changes/09-player-guide-and-github-pages-release/.openspec.yaml
+  s_3fcdbb5ff1b8a9::t_657be4ad56c643 1-2
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/.openspec.yaml
+  s_75e3d6c92ec50a::t_ac97015196b3c5 1-2
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/.openspec.yaml
+  s_75e3d6c92ec50a::t_bb053b320c4013 1-2
+src/features/arena/arena-session-screen.tsx
+  s_75e3d6c92ec50a::t_f6afb0ec4660c5 6,9,13-22,24-31,33-44,46-63,66,76-77,79-87,89,99-102,132-173,179-207,231,286-289,326,350,356,376,415,419,430,436,479,496-500,509,713-717,720-732,735-761,823-945,947-948,951-1120,1155-1162,1191-1217,1220-1246,1248,1251-1256,1264,1268-1270,1272,1274,1280-1281,1284,1288,1291-1294,1311-1329,1332-1337,1340-1362,1365-1370,1375-1386,1389-1407,1409-1432,1436
+src/features/arena/game-screen.constants.ts
+  s_75e3d6c92ec50a::t_de4ae662a3213c 1-13
+src/features/arena/game-screen.helpers.ts
+  s_75e3d6c92ec50a::t_e167e8bb7aee83 1-100
+src/features/arena/game-screen.tsx
+  s_75e3d6c92ec50a::t_6c3fd3f1b84f1f 1-60
+src/features/arena/game-screen.types.ts
+  s_75e3d6c92ec50a::t_8e7719d106eaa7 1-30
+src/features/arena/normal-game-flow.tsx
+  s_75e3d6c92ec50a::t_f33c361047757a 1-86
+src/features/loadout/forge-dialog.helpers.ts
+  s_75e3d6c92ec50a::t_de80b4d41d057b 1-33
+src/features/loadout/forge-dialog.types.ts
+  s_75e3d6c92ec50a::t_be073ec384ba90 1-44
+src/features/rewards/reward-choice-dialog.helpers.ts
+  s_75e3d6c92ec50a::t_086f2a134a9ecf 1-31
+src/features/rewards/reward-choice-dialog.types.ts
+  s_75e3d6c92ec50a::t_ddfd2269443ba7 1-29
+src/features/shared/presentation-formatters.ts
+  s_75e3d6c92ec50a::t_d3e26914ad79a7 1-50
+src/game/arena/arena-session.helpers.ts
+  s_75e3d6c92ec50a::t_10ea0a13eac6b4 1-97
+src/game/arena/arena-session.types.ts
+  s_75e3d6c92ec50a::t_58c34fb4a3cebb 1-23
+src/game/arena/rendering/arena-scene-renderer.ts
+  s_75e3d6c92ec50a::t_125912b05ff97a 1-2,4,21,65,171
+src/game/arena/rendering/canvas-renderer.constants.ts
+  s_75e3d6c92ec50a::t_d411c1ca8153bb 1-107
+src/game/arena/rendering/canvas-renderer.types.ts
+  s_75e3d6c92ec50a::t_c01cc9e842d60b 1-72
+src/game/arena/rendering/enemy-renderer.ts
+  s_75e3d6c92ec50a::t_b899fb0e261354 1-122
+src/game/arena/rendering/reward-pickup-renderer.ts
+  s_75e3d6c92ec50a::t_8054bb3f48a7bf 1-33
+src/game/arena/rendering/weapon-attack-renderer.ts
+  s_75e3d6c92ec50a::t_cc6f6ed6cdacb9 1-165
+src/game/arena/rendering/weapon-glyph.helpers.ts
+  s_75e3d6c92ec50a::t_72803fabf166dd 1-101
+src/game/arena/rendering/weapon-readout.helpers.ts
+  s_75e3d6c92ec50a::t_748fbc93c6866a 1-111
+src/game/arena/rendering/weapon-slot-renderer.ts
+  s_75e3d6c92ec50a::t_f4b0b024d0d4ab 1-450
+src/game/arena/weapon-setup.ts
+  s_75e3d6c92ec50a::t_c65f585020c77e 1-302
+src/game/arena/weapon-setup.types.ts
+  s_75e3d6c92ec50a::t_49aba9145e71bd 1-38
+src/game/engine/amplifier-bonuses.ts
+  s_75e3d6c92ec50a::t_efe85eb0b0f977 1-3,7,9-10
+src/game/engine/core-collision.ts
+  s_75e3d6c92ec50a::t_cb252dfe74a07e 1-3,5
+src/game/engine/eclipse-encounter.ts
+  s_75e3d6c92ec50a::t_17e4963b05b993 2,4-10
+src/game/engine/enemy-spawn-selection.constants.ts
+  s_75e3d6c92ec50a::t_4409e3f21b8dcf 1-20
+src/game/engine/enemy-spawn-selection.ts
+  s_75e3d6c92ec50a::t_0fa0428390b20a 1-4,6-10
+src/game/engine/enemy-spawn-selection.types.ts
+  s_75e3d6c92ec50a::t_8b2753e52fa1eb 1-8
+src/game/engine/gatling-combat.helpers.ts
+  s_75e3d6c92ec50a::t_6bfb968a01feff 1-95
+src/game/engine/gatling-combat.ts
+  s_75e3d6c92ec50a::t_a72d46860239f9 1-2,4-8
+src/game/engine/railgun-combat.helpers.ts
+  s_75e3d6c92ec50a::t_8237cda89c9795 1-87
+src/game/engine/railgun-combat.ts
+  s_75e3d6c92ec50a::t_2f06ac28d62ee8 1-7
+src/game/engine/reward-affix-selection.ts
+  s_75e3d6c92ec50a::t_84ddf216576625 1-6
+src/game/engine/reward-eligibility.types.ts
+  s_75e3d6c92ec50a::t_12f4eab88f0177 1-25
+src/game/engine/reward-resolution.ts
+  s_75e3d6c92ec50a::t_739896944acfeb 2-3,7-8,10-15,17-22
+src/game/engine/run-progression-state.ts
+  s_75e3d6c92ec50a::t_c60281bb8df975 1-8
+src/game/engine/run-progression-state.types.ts
+  s_75e3d6c92ec50a::t_5cb986083a5f8f 1-18
+src/game/engine/scatter-combat.helpers.ts
+  s_75e3d6c92ec50a::t_05e71f113645ba 1-23
+src/game/engine/scatter-combat.ts
+  s_75e3d6c92ec50a::t_4eeadb37a55be1 1-3,7-10
+src/game/engine/tesla-combat.helpers.ts
+  s_75e3d6c92ec50a::t_2e479748796f47 1-74
+src/game/engine/tesla-combat.ts
+  s_75e3d6c92ec50a::t_048ff777fd6a55 1-7
+src/game/engine/weapon-attack-launch.types.ts
+  s_75e3d6c92ec50a::t_454233e4511e88 1-46
+src/game/entities/bastion.ts
+  s_75e3d6c92ec50a::t_11dd3f8dd4fed6 1-2,5-6
+src/game/entities/conductor.ts
+  s_75e3d6c92ec50a::t_b82abe1c58795b 1-2,5-6
+src/game/entities/enemy-state.types.ts
+  s_75e3d6c92ec50a::t_efb6f6ae45366d 1-15
+src/game/entities/phaser.ts
+  s_75e3d6c92ec50a::t_3d87f9f27937e0 1-4,6-8,134,149,157-161
+src/game/entities/splitter-fragment.ts
+  s_75e3d6c92ec50a::t_ce36a406bd7030 1-29
+src/game/entities/splitter.ts
+  s_75e3d6c92ec50a::t_c7c255658f20a2 1-5
+src/game/entities/swarmer.ts
+  s_75e3d6c92ec50a::t_14c6e80313821d 1-4
+src/game/entities/tank.ts
+  s_75e3d6c92ec50a::t_9c9fc082409c86 1-4
+src/game/loadout/loadout-operations.helpers.ts
+  s_75e3d6c92ec50a::t_dd2dce38a159f4 1-281
+src/game/loadout/loadout-operations.ts
+  s_75e3d6c92ec50a::t_d86728f3954723 1-8,10-31
+src/game/loadout/loadout-state.helpers.ts
+  s_75e3d6c92ec50a::t_822599d83f02df 1-62
+src/game/loadout/loadout-state.ts
+  s_75e3d6c92ec50a::t_347b0eec9e786f 1-95
+src/game/loadout/loadout.constants.ts
+  s_75e3d6c92ec50a::t_98c9a4499e4fd1 1-13
+src/game/loadout/loadout.types.ts
+  s_75e3d6c92ec50a::t_2732f2c98f5abc 1-88
+src/game/loadout/weapon-progression.helpers.ts
+  s_75e3d6c92ec50a::t_17498b84a98eaa 1-133
+src/game/loadout/weapon-progression.ts
+  s_75e3d6c92ec50a::t_9ef4a64c5afee0 1-253
+tests/game/arena/arena-run-statistics.test.ts
+  s_75e3d6c92ec50a::t_dd8d10181be136 3-5,8-28
+tests/game/arena/arena-session.test.ts
+  s_75e3d6c92ec50a::t_6c2450a114ff8b 3-10,12-13,17,19-20,38-87,277-278,280-281
+tests/game/arena/game-loop.test.ts
+  s_75e3d6c92ec50a::t_b288bb182d8799 3-5
+tests/game/arena/rendering/canvas-renderer.test.ts
+  s_75e3d6c92ec50a::t_d39132951f8447 3-11,20-69,84-86,88,94,103-115,137-143,147-158,171-182,185-371,657-696
+tests/game/config/arena-event-config.test.ts
+  s_75e3d6c92ec50a::t_87859f70f42564 3-4
+tests/game/config/game-config.test.ts
+  s_75e3d6c92ec50a::t_0a4d5b0bd2d81c 15,40-44
+tests/game/config/progression-config.test.ts
+  s_75e3d6c92ec50a::t_26c3465108b279 3-7
+tests/game/engine/active-weapon-attacks.test.ts
+  s_75e3d6c92ec50a::t_6ae117d0222a1a 3-4,8-10
+tests/game/engine/amplifier-bonuses.test.ts
+  s_75e3d6c92ec50a::t_6d01b2faf68936 3-5,11
+tests/game/engine/attack-motion.test.ts
+  s_75e3d6c92ec50a::t_547ee589288359 7-8
+tests/game/engine/canvas-viewport.test.ts
+  s_75e3d6c92ec50a::t_53bb99a9db1551 13-15
+tests/game/engine/core-collision.test.ts
+  s_75e3d6c92ec50a::t_e557d78932cba7 3-6
+tests/game/engine/damage-resolution.test.ts
+  s_75e3d6c92ec50a::t_d63a596b848126 3-6
+tests/game/engine/eclipse-combat.test.ts
+  s_75e3d6c92ec50a::t_a3ec43584f1b64 3-7,11-16
+tests/game/engine/eclipse-encounter.test.ts
+  s_75e3d6c92ec50a::t_c831878aa483a1 3-6
+tests/game/engine/eclipse-target-selection.test.ts
+  s_75e3d6c92ec50a::t_f8ee4a51bc20c0 3-11
+tests/game/engine/enemy-spawn-selection.test.ts
+  s_75e3d6c92ec50a::t_0dc1e4543474d1 3,8-9
+tests/game/engine/enemy-spawner.test.ts
+  s_75e3d6c92ec50a::t_b8931ea3794c2a 3-6,10-14,16-17,19,24-27,68-69,118,121,317-318,321,324-327,330-331
+tests/game/engine/game-ui-bridge.test.ts
+  s_75e3d6c92ec50a::t_c67928956590bc 5-10,85,88-91,96-102
+tests/game/engine/gatling-combat.test.ts
+  s_75e3d6c92ec50a::t_0cb9f2da7fef6c 7-9,13-14
+tests/game/engine/progression-balance.test.ts
+  s_75e3d6c92ec50a::t_0b5bbe9af13820 3-11,17-18,20-22,27
+tests/game/engine/railgun-combat.test.ts
+  s_75e3d6c92ec50a::t_eea124be950c1c 3-7
+tests/game/engine/random-source.test.ts
+  s_75e3d6c92ec50a::t_d2d6355245dc0d 3
+tests/game/engine/reward-affix-selection.test.ts
+  s_75e3d6c92ec50a::t_2bcd6f9bbf9af0 3-4
+tests/game/engine/reward-eligibility.test.ts
+  s_75e3d6c92ec50a::t_997b5707de97ad 3-5
+tests/game/engine/reward-generation.test.ts
+  s_75e3d6c92ec50a::t_b0c0228a991e37 3-7
+tests/game/engine/reward-pickups.test.ts
+  s_75e3d6c92ec50a::t_583f3e01361821 3-7
+tests/game/engine/reward-resolution.test.ts
+  s_75e3d6c92ec50a::t_2d63f3c731e1ac 3-9
+tests/game/engine/run-progression-state.test.ts
+  s_75e3d6c92ec50a::t_cda60978e0d971 3-6
+tests/game/engine/run-state.test.ts
+  s_75e3d6c92ec50a::t_4e7db12cf48d5c 3
+tests/game/engine/scatter-combat.test.ts
+  s_75e3d6c92ec50a::t_dfb495c8b9a2aa 3-6
+tests/game/engine/splitter-family-tracker.test.ts
+  s_75e3d6c92ec50a::t_870dd71ac35111 3
+tests/game/engine/tesla-combat.test.ts
+  s_75e3d6c92ec50a::t_e01baa2054ed3e 3-7
+tests/game/engine/turret-angles.test.ts
+  s_75e3d6c92ec50a::t_c5e3df3fbfa599 8
+tests/game/engine/turret-rotation.test.ts
+  s_75e3d6c92ec50a::t_801876fbb8811a 3,22-38
+tests/game/entities/bastion.test.ts
+  s_75e3d6c92ec50a::t_9e724e89d2a12f 7-9
+tests/game/entities/conductor.test.ts
+  s_75e3d6c92ec50a::t_96f3bbfb942717 6-10
+tests/game/entities/phaser.test.ts
+  s_75e3d6c92ec50a::t_7548ba8bb893dd 3-5
+tests/game/entities/splitter.test.ts
+  s_75e3d6c92ec50a::t_edf4baa65240e8 6-7
+tests/game/entities/swarmer.test.ts
+  s_75e3d6c92ec50a::t_41f2a671823aee 6-7
+tests/game/entities/tank.test.ts
+  s_75e3d6c92ec50a::t_f5a0bcb83fcb30 6-8
+tests/game/loadout/loadout-state.test.ts
+  s_75e3d6c92ec50a::t_f6727777aad3b9 7-9,11-23,35-40
+.github/workflows/deploy-pages.yml
+  s_3fcdbb5ff1b8a9::t_84f03d7cb3f727 1-63
+README.md
+  s_75e3d6c92ec50a::t_6cd265caf84abb 1,3,5,7,9-84,87-88,90,93-101,104-105,108-117,119,127,132-147
+openspec/changes/09-player-guide-and-github-pages-release/design.md
+  s_3fcdbb5ff1b8a9::t_3f02d9769296e6 1-68
+openspec/changes/09-player-guide-and-github-pages-release/proposal.md
+  s_3fcdbb5ff1b8a9::t_9f6ba521304473 1-27
+openspec/changes/09-player-guide-and-github-pages-release/specs/arena-runtime/spec.md
+  s_3fcdbb5ff1b8a9::t_e4101b7d13c76e 1-26
+openspec/changes/09-player-guide-and-github-pages-release/specs/player-guide/spec.md
+  s_3fcdbb5ff1b8a9::t_bb2ad217be82c3 1-52
+openspec/changes/09-player-guide-and-github-pages-release/tasks.md
+  s_3fcdbb5ff1b8a9::t_95be783ab98d39 1-18
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/design.md
+  s_75e3d6c92ec50a::t_1b6f28bbc3861a 1-246
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/proposal.md
+  s_75e3d6c92ec50a::t_97015d01183bee 1-36
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/specs/audio-feedback/spec.md
+  s_75e3d6c92ec50a::t_82bca772b1c026 1-40
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/specs/loadout-management/spec.md
+  s_75e3d6c92ec50a::t_4cf8e940ad5ddd 1-18
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/specs/revolver-combat/spec.md
+  s_75e3d6c92ec50a::t_6be58235e97fa5 1-21
+openspec/changes/archive/2026-12-06-07-codebase-structure-and-arena-readability/tasks.md
+  s_75e3d6c92ec50a::t_56ace130a2ea5a 1-56
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/design.md
+  s_a0d8ccf8cd849a::t_977f1e30cab137 1-97
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/proposal.md
+  s_a0d8ccf8cd849a::t_090c899e501f36 1-36
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/specs/arena-runtime/spec.md
+  s_a0d8ccf8cd849a::t_70eb7b893beb38 1-84
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/specs/enemy-roster/spec.md
+  s_a0d8ccf8cd849a::t_a037f6a0f0ea54 1-49
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/specs/loadout-management/spec.md
+  s_a0d8ccf8cd849a::t_9e7f5cfba0585e 1-93
+openspec/changes/archive/2026-12-06-08-mobile-controls-and-responsive-arena/tasks.md
+  s_a0d8ccf8cd849a::t_15ef568dc8957c 1-48
+openspec/roadmap.md
+  s_a0d8ccf8cd849a::t_d224d581b2e15a 3,13,15-16,28-30
+openspec/specs/arena-runtime/spec.md
+  s_a0d8ccf8cd849a::t_fe1f1a9d26c427 106-109,225-284
+openspec/specs/audio-feedback/spec.md
+  s_75e3d6c92ec50a::t_ef670593fef336 20-56
+openspec/specs/enemy-roster/spec.md
+  s_a0d8ccf8cd849a::t_4620cbff4f8060 190-191,199,206,210-226
+openspec/specs/loadout-management/spec.md
+  s_a0d8ccf8cd849a::t_fca23541a741f8 31-56,58,61,65,72-99,160-174
+openspec/specs/revolver-combat/spec.md
+  s_75e3d6c92ec50a::t_03d10d25a23f31 82-99
+src/app/page.tsx
+  s_75e3d6c92ec50a::t_102355f7ab0c18 1
+src/app/test-arena/test-arena-client.tsx
+  s_a0d8ccf8cd849a::t_31f6ab1fbaec99 6-7,12-13,25,30,35,64-82,85,88,93-102,106-116
+src/app/test-arena/test-arena.module.css
+  s_a0d8ccf8cd849a::t_67768cde783611 1-135
+src/audio/procedural-sfx.constants.ts
+  s_75e3d6c92ec50a::t_a693cde705ee23 1-122
+src/audio/procedural-sfx.helpers.ts
+  s_75e3d6c92ec50a::t_8a07168650ca9b 1-12
+src/audio/procedural-sfx.ts
+  s_75e3d6c92ec50a::t_0362467219abc2 1,3-17,21-26,42,59,65-76,100-102,129-138,141-180
+src/audio/procedural-sfx.types.ts
+  s_75e3d6c92ec50a::t_2c9c2fcec0efd2 1-37
+src/features/arena/arena-canvas.constants.ts
+  s_75e3d6c92ec50a::t_3883e7e694ba77 1-39
+src/features/arena/arena-canvas.helpers.ts
+  s_75e3d6c92ec50a::t_47f2fe8bea958a 1-43
+src/features/arena/arena-canvas.tsx
+  s_a0d8ccf8cd849a::t_506b59ba807305 10,14,25-55,58-68,73-74,82-83,152,164,190-193,227-236,309,312-317,319-320,329-330,333
+src/features/arena/arena-canvas.types.ts
+  s_a0d8ccf8cd849a::t_9962c06b568439 1-26
+src/features/arena/arena-header.tsx
+  s_a0d8ccf8cd849a::t_6b2fb06f212f80 1-123
+src/features/arena/arena-header.types.ts
+  s_75e3d6c92ec50a::t_5e9871eed4c2df 1-20
+src/features/arena/arena.module.css
+  s_a0d8ccf8cd849a::t_bd1b457c62e6dc 1-74
+src/features/arena/browser-frame-scheduler.ts
+  s_75e3d6c92ec50a::t_b5873881c36175 1-6
+src/features/arena/keyboard-input.helpers.ts
+  s_75e3d6c92ec50a::t_4c0ca22c29b952 1-29
+src/features/arena/keyboard-input.ts
+  s_75e3d6c92ec50a::t_b2b101dd479287 1-2
+src/features/arena/keyboard-input.types.ts
+  s_75e3d6c92ec50a::t_8afe002dad2f00 1-5
+src/features/arena/pointer-gesture.ts
+  s_a0d8ccf8cd849a::t_3f192e8c86e457 1-285
+src/features/arena/visibility-input.ts
+  s_75e3d6c92ec50a::t_697c51e11f3ba4 1,4,8,13,15
+src/features/arena/visibility-input.types.ts
+  s_75e3d6c92ec50a::t_5cf87c539130f0 1-3
+src/features/loadout/drag-source.ts
+  s_75e3d6c92ec50a::t_8a419138073465 1-19
+src/features/loadout/drag-source.types.ts
+  s_75e3d6c92ec50a::t_461da61c730627 1-3
+src/features/loadout/forge-dialog.tsx
+  s_75e3d6c92ec50a::t_c0d246dbb2b81b 1-280
+src/features/loadout/loadout-quickbar.tsx
+  s_a0d8ccf8cd849a::t_3ac4ef33e80a5e 1-290
+src/features/loadout/loadout-quickbar.types.ts
+  s_a0d8ccf8cd849a::t_809958211cd0e9 1-24
+src/features/loadout/loadout.module.css
+  s_a0d8ccf8cd849a::t_35284194e854ca 1-110
+src/features/loadout/stash-presentation.ts
+  s_75e3d6c92ec50a::t_e9e9b5d185b81c 1-167
+src/features/loadout/stash-presentation.types.ts
+  s_75e3d6c92ec50a::t_3bda4e04397412 1-5
+src/features/menu/main-menu.module.css
+  s_a0d8ccf8cd849a::t_f2efdbe40786c3 1-74
+src/features/menu/main-menu.tsx
+  s_3fcdbb5ff1b8a9::t_bf02addf3ecdce 1-64
+src/features/menu/main-menu.types.ts
+  s_3fcdbb5ff1b8a9::t_189a2f07b3ad5e 1-5
+src/features/menu/player-guide.content.ts
+  s_3fcdbb5ff1b8a9::t_be9c227526b3f7 1-76
+src/features/menu/player-guide.module.css
+  s_3fcdbb5ff1b8a9::t_c3949c710d0585 1-57
+src/features/menu/player-guide.tsx
+  s_3fcdbb5ff1b8a9::t_55b49df498042b 1-225
+src/features/results/results.module.css
+  s_75e3d6c92ec50a::t_f2c8f3ba4b51e1 1-4
+src/features/results/run-result-dialog.tsx
+  s_75e3d6c92ec50a::t_13311396da9f47 1-84
+src/features/results/run-result-dialog.types.ts
+  s_75e3d6c92ec50a::t_450eb64c110684 1-8
+src/features/rewards/reward-choice-dialog.tsx
+  s_75e3d6c92ec50a::t_13e95f73555c1c 1-209
+src/features/rewards/rewards.module.css
+  s_75e3d6c92ec50a::t_c7701b2bd91535 1-40
+src/features/settings/menu-options-dialog.tsx
+  s_a0d8ccf8cd849a::t_4ce866e56dbf25 1-41
+src/features/settings/menu-options-dialog.types.ts
+  s_75e3d6c92ec50a::t_907c676a2f377f 1-5
+src/features/settings/run-settings-panel.tsx
+  s_a0d8ccf8cd849a::t_41a5204739abe9 1-104
+src/features/settings/run-settings-panel.types.ts
+  s_75e3d6c92ec50a::t_00fc1856134dc2 1-14
+src/features/settings/settings.module.css
+  s_a0d8ccf8cd849a::t_0ac442201602b7 1-48
+src/features/settings/sfx-volume-control.tsx
+  s_a0d8ccf8cd849a::t_1fac1a2b8946c0 1-27
+src/features/settings/sfx-volume-control.types.ts
+  s_75e3d6c92ec50a::t_ca271ca45913e2 1-4
+src/features/shared/controls.module.css
+  s_75e3d6c92ec50a::t_c713b90bc0f4f4 1-29
+src/features/shared/overlays.module.css
+  s_75e3d6c92ec50a::t_0e87c0b37562ec 1-10
+src/game/arena/arena-render-state.helpers.ts
+  s_75e3d6c92ec50a::t_b3a10a590d6d99 1-20
+src/game/arena/arena-render-state.types.ts
+  s_a0d8ccf8cd849a::t_c29e93bca0a5fa 1-163
+src/game/arena/arena-run-statistics.ts
+  s_75e3d6c92ec50a::t_79c7ce800ca78c 1-33
+src/game/arena/arena-session.constants.ts
+  s_75e3d6c92ec50a::t_c5a1c20958ef08 1-22
+src/game/arena/arena-session.ts
+  s_75e3d6c92ec50a::t_ecb151dfeb4c81 1-4,11,14-15,17-18,23-27,30-39,42-46,49-56,66-77,83-101,103-104,126,180,245,384-387,428-431,639-642,644-647,704-707
+src/game/arena/game-loop.ts
+  s_75e3d6c92ec50a::t_30c8b99dd9a881 1-2,20
+src/game/arena/game-loop.types.ts
+  s_75e3d6c92ec50a::t_d6f524e50437e5 1-14
+src/game/arena/rendering/canvas-renderer.ts
+  s_a0d8ccf8cd849a::t_7c483f766f0211 1-147
+src/game/arena/rendering/weapon-sector-renderer.ts
+  s_75e3d6c92ec50a::t_e55266d31ab77d 1-56
+src/game/config/arena-event-config.constants.ts
+  s_75e3d6c92ec50a::t_514b423c0d55eb 1-14
+src/game/config/arena-event-config.ts
+  s_75e3d6c92ec50a::t_b144d77a721c20 1-2
+src/game/config/arena-event-config.types.ts
+  s_75e3d6c92ec50a::t_056fcb14857e72 1-12
+src/game/config/game-config.ts
+  s_a0d8ccf8cd849a::t_b9714e2d4de488 1-17,195-199
+src/game/config/game-config.types.ts
+  s_a0d8ccf8cd849a::t_31169ab8ee6d29 1-150
+src/game/config/progression-config.constants.ts
+  s_75e3d6c92ec50a::t_823c6dfa174030 1-23
+src/game/config/progression-config.helpers.ts
+  s_75e3d6c92ec50a::t_b229f3f5a7b2cf 1-93
+src/game/config/progression-config.ts
+  s_75e3d6c92ec50a::t_307f3c567446e0 2,4-5
+src/game/config/progression-config.types.ts
+  s_75e3d6c92ec50a::t_42e1b52ac57ebf 1-133
+src/game/engine/active-weapon-attacks.ts
+  s_75e3d6c92ec50a::t_049fd3f70e87a8 2-3,10-22
+src/game/engine/active-weapon-attacks.types.ts
+  s_75e3d6c92ec50a::t_d9625d9f33356c 1-42
+src/game/engine/amplifier-bonuses.constants.ts
+  s_75e3d6c92ec50a::t_398c1098f29aa1 1-6
+src/game/engine/amplifier-bonuses.types.ts
+  s_75e3d6c92ec50a::t_9c8f03675cd107 1-4
+src/game/engine/attack-motion.ts
+  s_75e3d6c92ec50a::t_70add08ea39db5 1-7
+src/game/engine/attack-motion.types.ts
+  s_75e3d6c92ec50a::t_10904fc219520d 1-33
+src/game/engine/canvas-viewport.constants.ts
+  s_75e3d6c92ec50a::t_036eb2877fbb60 1
+src/game/engine/canvas-viewport.ts
+  s_75e3d6c92ec50a::t_d073f046164fbe 6-13
+src/game/engine/canvas-viewport.types.ts
+  s_75e3d6c92ec50a::t_af47db27e93367 1-28
+src/game/engine/conductor-aura.ts
+  s_75e3d6c92ec50a::t_ff25c7949f8ad3 2
+src/game/engine/core-collision.types.ts
+  s_75e3d6c92ec50a::t_08d540ee080b4b 1-5
+src/game/engine/damage-resolution.ts
+  s_75e3d6c92ec50a::t_3709dd5632fb60 2,4
+src/game/engine/damage-resolution.types.ts
+  s_75e3d6c92ec50a::t_4caff69b759469 1-4
+src/game/engine/eclipse-encounter.constants.ts
+  s_75e3d6c92ec50a::t_efb7ede9ef9d50 1-8
+src/game/engine/eclipse-encounter.types.ts
+  s_75e3d6c92ec50a::t_8903bdcd5c37a2 1-5
+src/game/engine/enemy-spawner.constants.ts
+  s_75e3d6c92ec50a::t_8e3b7d402b3e8a 1
+src/game/engine/enemy-spawner.helpers.ts
+  s_a0d8ccf8cd849a::t_1e2c4a6bb3782a 1-156
+src/game/engine/enemy-spawner.ts
+  s_a0d8ccf8cd849a::t_48976dbc17f09d 1-3,9-13,15-22,48-57,198
+src/game/engine/enemy-spawner.types.ts
+  s_75e3d6c92ec50a::t_806fb2a1781cf5 1-4
+src/game/engine/game-ui-bridge.ts
+  s_75e3d6c92ec50a::t_cbb0beea988cea 1-8
+src/game/engine/game-ui-bridge.types.ts
+  s_75e3d6c92ec50a::t_3cce61f1d944cb 1-64
+src/game/engine/random-source.ts
+  s_75e3d6c92ec50a::t_a6e99e41231ead 1
+src/game/engine/random-source.types.ts
+  s_75e3d6c92ec50a::t_624e7361c45490 1
+src/game/engine/reward-eligibility.ts
+  s_75e3d6c92ec50a::t_54eba7879b9b5c 1-2
+src/game/engine/reward-generation.constants.ts
+  s_75e3d6c92ec50a::t_cdfa96859b941c 1-16
+src/game/engine/reward-generation.helpers.ts
+  s_75e3d6c92ec50a::t_4f134d3f5f5eac 1-102
+src/game/engine/reward-generation.ts
+  s_75e3d6c92ec50a::t_928d833b71fe6f 1-6
+src/game/engine/reward-generation.types.ts
+  s_75e3d6c92ec50a::t_c94c0f4b6cdc23 1-82
+src/game/engine/reward-pickups.helpers.ts
+  s_75e3d6c92ec50a::t_ac9b850cdd1090 1-7
+src/game/engine/reward-pickups.ts
+  s_75e3d6c92ec50a::t_7d8bd865276709 5-14
+src/game/engine/reward-pickups.types.ts
+  s_75e3d6c92ec50a::t_d642d384e41ee8 1-19
+src/game/engine/reward-resolution.types.ts
+  s_75e3d6c92ec50a::t_b688f72b45167e 1-24
+src/game/engine/run-progression-state.helpers.ts
+  s_75e3d6c92ec50a::t_534df253fa0fea 1-33
+src/game/engine/run-state.ts
+  s_75e3d6c92ec50a::t_35cd50ebe081b4 1
+src/game/engine/run-state.types.ts
+  s_75e3d6c92ec50a::t_ac542d7cdde996 1
+src/game/engine/scatter-combat.types.ts
+  s_75e3d6c92ec50a::t_93ba1c7085cf80 1-6
+src/game/engine/splitter-family-tracker.ts
+  s_75e3d6c92ec50a::t_938093cc83f4ca 1-2
+src/game/engine/splitter-family-tracker.types.ts
+  s_75e3d6c92ec50a::t_3ac7359ea1c0da 1-3
+src/game/engine/turret-rotation.constants.ts
+  s_75e3d6c92ec50a::t_995bfd4d10cfeb 1-18
+src/game/engine/turret-rotation.helpers.ts
+  s_75e3d6c92ec50a::t_b7734913e06a75 1-12
+src/game/engine/turret-rotation.ts
+  s_a0d8ccf8cd849a::t_ad3c807862cbb1 2-13,50-60
+src/game/engine/turret-rotation.types.ts
+  s_75e3d6c92ec50a::t_fe12e6d182676b 1-13
+src/game/engine/weapon-attack-launch.ts
+  s_75e3d6c92ec50a::t_1966b036a2f0f7 1
+src/game/entities/combat-target.ts
+  s_75e3d6c92ec50a::t_d2df055a124015 2-3
+src/game/entities/combat-target.types.ts
+  s_75e3d6c92ec50a::t_67dd01b7ff054f 1-4
+src/game/entities/enemy-state.helpers.ts
+  s_75e3d6c92ec50a::t_bf810c166fb9ed 1-2
+src/game/entities/phaser.constants.ts
+  s_75e3d6c92ec50a::t_c0a5e6e112c2e0 1-2
+src/game/loadout/loadout-test-presets.ts
+  s_75e3d6c92ec50a::t_814a4d79779973 1-85
+src/game/loadout/weapon-progression.types.ts
+  s_75e3d6c92ec50a::t_30822c21f47690 1-5
+tests/audio/procedural-sfx.test.ts
+  s_75e3d6c92ec50a::t_39e7d66ce3edfb 5-7,27-40,42-44,46,48-73,75-82,87-98,130-295,300
+tests/audio/sfx-volume-preference.test.ts
+  s_75e3d6c92ec50a::t_0096a84644a451 11
+tests/features/arena/game-screen.helpers.test.ts
+  s_75e3d6c92ec50a::t_933dd2519fbb69 1-36
+tests/features/arena/keyboard-input.test.ts
+  s_75e3d6c92ec50a::t_5cf1718c467d93 6-7
+tests/features/arena/pointer-gesture.test.ts
+  s_a0d8ccf8cd849a::t_7e172109733b07 1-317
+tests/features/arena/visibility-input.test.ts
+  s_75e3d6c92ec50a::t_1b5c9f476fc399 3-4
+tests/features/loadout/stash-presentation.test.ts
+  s_75e3d6c92ec50a::t_d0c5fd247ca68b 1-122
+tests/features/menu/player-guide.content.test.ts
+  s_3fcdbb5ff1b8a9::t_ff15b54dbe426d 1-60
+vitest.config.mts
+  s_75e3d6c92ec50a::t_101853e75098b3 1-2,6-10,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "622dc6395768e786fb2513cd4e3388eb73190fc2",
+  "prompts": {},
+  "sessions": {
+    "s_3fcdbb5ff1b8a9": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "69b99710-7fc1-45d0-9fee-ecc393f00835",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    },
+    "s_6c8686894a4224": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "2ece583d-4e25-4801-8b61-665e750f9923",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    },
+    "s_75e3d6c92ec50a": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3adb88b8-f718-4eab-bce7-84d9a6fc14f6",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    },
+    "s_a0d8ccf8cd849a": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "052e1b09-03b2-49dd-a6fe-365c3605c6db",
+        "model": "unknown"
+      },
+      "human_author": "Aliaksei Mukavozchyk <krisfragerfeed@gmail.com>"
+    }
+  }
+}

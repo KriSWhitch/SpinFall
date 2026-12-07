@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -21,6 +22,7 @@ import type { RunPhase } from "@/game/engine/run-state.types";
 import type { LoadoutOperationResult, LoadoutState, ReforgeOffer } from "@/game/loadout/loadout.types";
 import { attachQuickbarKeyboardInput, attachTurretKeyboardInput } from "./keyboard-input";
 import {
+  attachArenaTouchInput,
   attachPointerGestureCancellation,
   beginPointerGesture,
   cancelPointerGesture,
@@ -31,7 +33,9 @@ import {
 } from "./pointer-gesture";
 import type {
   ActivePointerGesture,
+  ArenaTouchEventType,
   PointerGestureCancellation,
+  PointerGestureSample,
   PointerGestureTarget,
   PointerType,
 } from "./pointer-gesture";
@@ -851,17 +855,18 @@ export function ArenaSessionScreen({
   };
 
   const getPointerGestureStart = (
-    event: ReactPointerEvent<HTMLElement>,
+    target: EventTarget | null,
+    point: PointerGestureSample,
   ): {
     readonly source: ActivePointerGesture["source"];
     readonly captureTarget: HTMLElement;
   } | null => {
-    if (!(event.target instanceof Element)) {
+    if (!(target instanceof Element)) {
       return null;
     }
 
     const surface = gestureSurfaceRef.current;
-    const stashCell = event.target.closest<HTMLElement>("[data-stash-index]");
+    const stashCell = target.closest<HTMLElement>("[data-stash-index]");
     if (stashCell && surface?.contains(stashCell)) {
       const index = Number(stashCell.dataset.stashIndex);
       if (Number.isInteger(index) && index >= 0 && index < loadout.stash.length) {
@@ -872,15 +877,15 @@ export function ArenaSessionScreen({
       }
     }
 
-    const canvas = event.target.closest<HTMLCanvasElement>(
+    const canvas = target.closest<HTMLCanvasElement>(
       "[data-arena-surface='true']",
     );
     if (!canvas || !surface?.contains(canvas)) {
       return null;
     }
     const slotIndex = canvasControllerRef.current?.getSlotIndexAt(
-      event.clientX,
-      event.clientY,
+      point.clientX,
+      point.clientY,
     ) ?? null;
     return {
       source:
@@ -954,8 +959,8 @@ export function ArenaSessionScreen({
     ) {
       return;
     }
-    const start = getPointerGestureStart(event);
-    if (!start) {
+    const start = getPointerGestureStart(event.target, event);
+    if (!start || (event.pointerType === "touch" && start.captureTarget instanceof HTMLCanvasElement)) {
       return;
     }
     const gesture = beginPointerGesture(
@@ -981,7 +986,7 @@ export function ArenaSessionScreen({
   };
 
   const handlePointerMove = (
-    event: ReactPointerEvent<HTMLElement>,
+    event: PointerGestureSample,
   ): void => {
     const gesture = pointerGestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) {
@@ -1044,7 +1049,7 @@ export function ArenaSessionScreen({
   };
 
   const handlePointerUp = (
-    event: ReactPointerEvent<HTMLElement>,
+    event: PointerGestureSample,
   ): void => {
     const gesture = pointerGestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) {
@@ -1137,9 +1142,7 @@ export function ArenaSessionScreen({
     }
   };
 
-  const handleLostPointerCapture = (
-    event: ReactPointerEvent<HTMLElement>,
-  ): void => {
+  const handleLostPointerCapture = (event: { readonly pointerId: number }): void => {
     const gesture = pointerGestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) {
       return;
@@ -1149,6 +1152,51 @@ export function ArenaSessionScreen({
     clearDraggedItemPreview();
     clearPointerPreview();
   };
+
+  const handleArenaTouchInput = useEffectEvent((
+    canvas: HTMLCanvasElement,
+    type: ArenaTouchEventType,
+    sample: PointerGestureSample,
+  ): void => {
+    switch (type) {
+      case "touchstart": {
+        if (pointerGestureRef.current !== null) {
+          return;
+        }
+        const start = getPointerGestureStart(canvas, sample);
+        if (!start) {
+          return;
+        }
+        const gesture = beginPointerGesture(sample.pointerId, "touch", start.source, {
+          x: sample.clientX,
+          y: sample.clientY,
+        });
+        if (gesture) {
+          pointerGestureRef.current = gesture;
+          pointerCaptureTargetRef.current = canvas;
+        }
+        break;
+      }
+      case "touchmove":
+        handlePointerMove(sample);
+        break;
+      case "touchend":
+        handlePointerUp(sample);
+        break;
+      case "touchcancel":
+        handleLostPointerCapture(sample);
+        break;
+    }
+  });
+
+  useEffect(() => {
+    const canvas = gestureSurfaceRef.current?.querySelector<HTMLCanvasElement>(
+      "[data-arena-surface='true']",
+    );
+    if (canvas) {
+      return attachArenaTouchInput(canvas, (type, sample) => handleArenaTouchInput(canvas, type, sample));
+    }
+  }, []);
 
   const handleRewardChoiceAction = (
     option: RewardOption,

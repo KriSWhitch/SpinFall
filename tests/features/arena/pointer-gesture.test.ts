@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  attachArenaTouchInput,
   beginPointerGesture,
   attachPointerGestureCancellation,
   cancelPointerGesture,
@@ -12,6 +13,31 @@ import {
 } from "../../../src/features/arena/pointer-gesture";
 
 describe("pointer gesture model", () => {
+  it("delivers native touch samples independently of pointer capture and cancels browser gestures", () => {
+    const canvas = new EventTarget() as HTMLCanvasElement;
+    const samples: unknown[] = [];
+    const detach = attachArenaTouchInput(canvas, (type, sample) => {
+      samples.push({ type, ...sample });
+    });
+    const dispatch = (type: string, clientX: number): boolean => {
+      const event = Object.assign(new Event(type, { cancelable: true }), {
+        changedTouches: [{ identifier: 3, clientX, clientY: 24 }],
+      });
+      return canvas.dispatchEvent(event);
+    };
+
+    expect(dispatch("touchstart", 10)).toBe(false);
+    expect(dispatch("touchmove", 30)).toBe(false);
+    expect(dispatch("touchcancel", 30)).toBe(false);
+    detach();
+    expect(dispatch("touchend", 30)).toBe(true);
+    expect(samples).toEqual([
+      { type: "touchstart", pointerId: 4294967299, clientX: 10, clientY: 24 },
+      { type: "touchmove", pointerId: 4294967299, clientX: 30, clientY: 24 },
+      { type: "touchcancel", pointerId: 4294967299, clientX: 30, clientY: 24 },
+    ]);
+  });
+
   it.each(["mouse", "pen", "touch"] as const)(
     "tracks a %s pointer and its source",
     (pointerType) => {

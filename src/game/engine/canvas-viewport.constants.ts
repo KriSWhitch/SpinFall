@@ -1,1 +1,3 @@
 export const REFERENCE_ARENA_SIZE = 840;
+export const TURRET_SLOT_ORBIT_RATIO = 0.27;
+export const TURRET_SLOT_RADIUS_RATIO = 0.045;

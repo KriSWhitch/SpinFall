@@ -576,22 +576,22 @@ describe("arena enemy render state", () => {
                 count: 2,
               },
             ],
-            damage: 8.8,
+            damage: 8.876,
             maxTargets: 2,
             cooldownMs: 350 / 1.1,
-            range: 270,
+            range: 320.76000000000005,
             sectorAngleDeg: 75,
           },
           expectedLines: [
-            "SLOT 1 / GATLING / 0.0°",
+            "SLOT 1 / GATLING / 0°",
             "RARITY RARE / LEVEL 2",
             "MILESTONE +1 TARGETS",
             "AFFIX WEAPON FORCE T2 / DAMAGE +5%",
             "AFFIX CHIP x2 FORCE T2 / DAMAGE +8%",
-            "DAMAGE 8.8 / SHOT",
+            "DAMAGE 8.88 / SHOT",
             "TARGETS x2",
-            "COOLDOWN 318 MS",
-            "RANGE 270 / CONE 75°",
+            "COOLDOWN 318.18 MS",
+            "RANGE 320.76 / CONE 75°",
           ],
         },
         {
@@ -606,9 +606,9 @@ describe("arena enemy render state", () => {
             sectorAngleDeg: 90,
           },
           expectedLines: [
-            "SLOT 3 / SCATTER / 120.0°",
+            "SLOT 3 / SCATTER / 120°",
             "DAMAGE 5.5 / PELLET x12",
-            "COOLDOWN 636 MS",
+            "COOLDOWN 636.36 MS",
           ],
         },
         {
@@ -753,7 +753,7 @@ describe("arena enemy render state", () => {
 
       expect(texts).toEqual(
         expect.arrayContaining([
-          "SLOT 2 / AMPLIFIER / 60.0°",
+          "SLOT 2 / AMPLIFIER / 60°",
           "DAMAGE +10% / ATTACK SPEED +10%",
           "PASSIVE / NO ATTACK OR COOLDOWN",
         ]),

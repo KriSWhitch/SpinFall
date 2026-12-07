@@ -17,9 +17,7 @@ import {
   clientToCanvasPoint,
   getCanvasBackingSize,
   getCanvasWorldViewport,
-  getOccupiedWeaponSlotAtPoint,
-  getSectorAtPoint,
-  getSlotAtPoint,
+  getTurretBodySlotAtPoint,
   getVisibleHoveredSlotIndex,
 } from "@/game/engine/canvas-viewport";
 import { CORE_CONFIG } from "@/game/config/game-config";
@@ -37,7 +35,11 @@ function getSlotIndexAt(
     return null;
   }
   const rect = canvas.getBoundingClientRect();
-  if (rect.width <= 0 || rect.height <= 0) {
+  if (
+    rect.width <= 0 || rect.height <= 0 ||
+    clientX < rect.left || clientX >= rect.right ||
+    clientY < rect.top || clientY >= rect.bottom
+  ) {
     return null;
   }
   const viewport = getCanvasWorldViewport(rect.width, rect.height);
@@ -45,27 +47,12 @@ function getSlotIndexAt(
     clientToCanvasPoint(clientX, clientY, rect),
     viewport.scale,
   );
-  return getSlotAtPoint(
+  return getTurretBodySlotAtPoint(
     point,
     viewport.width,
     viewport.height,
     frame.turretAngleDeg,
-    Math.min(viewport.width, viewport.height) * 0.27,
-    Math.min(viewport.width, viewport.height) * 0.055,
   );
-}
-
-function getOccupiedSlotIndexAt(
-  canvas: HTMLCanvasElement | null,
-  frame: ArenaRenderState,
-  clientX: number,
-  clientY: number,
-): number | null {
-  const slotIndex = getSlotIndexAt(canvas, frame, clientX, clientY);
-  return slotIndex !== null &&
-    frame.weaponSlots.some((weapon) => weapon.slotIndex === slotIndex)
-    ? slotIndex
-    : null;
 }
 
 export function ArenaCanvas({
@@ -189,8 +176,6 @@ export function ArenaCanvas({
       },
       getSlotIndexAt: (clientX, clientY) =>
         getSlotIndexAt(canvas, frameRef.current, clientX, clientY),
-      getOccupiedSlotIndexAt: (clientX, clientY) =>
-        getOccupiedSlotIndexAt(canvas, frameRef.current, clientX, clientY),
     };
 
     drawRef.current = render;
@@ -242,7 +227,7 @@ export function ArenaCanvas({
   const handlePointerMove = (
     event: PointerEvent<HTMLCanvasElement>,
   ): void => {
-    if (isInteractionDisabledRef.current) {
+    if (isInteractionDisabledRef.current || event.pointerType === "touch") {
       return;
     }
 
@@ -263,30 +248,15 @@ export function ArenaCanvas({
       onCoreHoverChangeRef.current?.(isCoreHovered);
     }
 
-    const orbitRadius = Math.min(viewport.width, viewport.height) * 0.27;
-    const hitRadius = Math.min(viewport.width, viewport.height) * 0.055;
-    const installedSlotIndex = isCoreHovered
-      ? null
-      : getOccupiedWeaponSlotAtPoint(
-        point,
-        viewport.width,
-        viewport.height,
-        frame.turretAngleDeg,
-        orbitRadius,
-        hitRadius,
-        frame.weaponSlots.map((weapon) => weapon.slotIndex),
-      );
-    const slotIndex = isCoreHovered
-      ? null
-      : installedSlotIndex ??
-        getSectorAtPoint(
-          point,
-          viewport.width,
-          viewport.height,
-          frame.turretAngleDeg,
-          frame.sectors,
-          coreRadius,
-        );
+    const bodySlotIndex = getTurretBodySlotAtPoint(
+      point,
+      viewport.width,
+      viewport.height,
+      frame.turretAngleDeg,
+    );
+    const slotIndex = frame.weaponSlots.some((weapon) => weapon.slotIndex === bodySlotIndex)
+      ? bodySlotIndex
+      : null;
 
     if (hoveredSlotIndexRef.current !== slotIndex) {
       hoveredSlotIndexRef.current = slotIndex;

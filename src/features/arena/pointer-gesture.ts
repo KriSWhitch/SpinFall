@@ -5,14 +5,16 @@ import type { ArenaLoadoutDragSource } from "@/features/loadout/drag-source.type
 export const POINTER_GESTURE_THRESHOLD_PX = 8;
 export const HORIZONTAL_GESTURE_DOMINANCE = 1.25;
 export const FULL_ARENA_ROTATION_DEGREES = 360;
+const TOUCH_ROTATION_THRESHOLD_PX = 5;
 
 export type PointerType = "mouse" | "pen" | "touch";
 export type PointerGestureSource =
   | ArenaLoadoutDragSource
-  | { readonly type: "arena" };
+  | { readonly type: "arena"; readonly tapSlotIndex?: number };
 export type PointerGestureTarget = ArenaLoadoutDragSource;
 export type PointerGestureMode =
   | "pending"
+  | "awaiting-horizontal"
   | "dragging"
   | "rotating"
   | "cancelled";
@@ -104,12 +106,23 @@ export function movePointerGesture(
   let mode = gesture.mode;
   let rotationDeltaX = 0;
 
-  if (mode === "pending") {
+  if (mode === "pending" || mode === "awaiting-horizontal") {
     const totalX = point.x - gesture.start.x;
     const totalY = point.y - gesture.start.y;
     const distance = Math.hypot(totalX, totalY);
 
-    if (gesture.source.type === "arena") {
+    if (
+      gesture.source.type === "arena" &&
+      capabilities.canRotate &&
+      gesture.pointerType === "touch"
+    ) {
+      if (Math.abs(totalX) >= TOUCH_ROTATION_THRESHOLD_PX) {
+        mode = "rotating";
+        rotationDeltaX = totalX;
+      } else if (distance >= POINTER_GESTURE_THRESHOLD_PX) {
+        mode = "awaiting-horizontal";
+      }
+    } else if (gesture.source.type === "arena") {
       if (distance >= POINTER_GESTURE_THRESHOLD_PX) {
         const horizontalDominates =
           Math.abs(totalX) >= POINTER_GESTURE_THRESHOLD_PX &&

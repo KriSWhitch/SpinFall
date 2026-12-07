@@ -7,7 +7,7 @@ export function getWeaponSlotReadoutLines(
 ): string[] {
   const weaponName = weapon.weaponType.toUpperCase();
   const lines = [
-    `SLOT ${weapon.slotIndex + 1} / ${weaponName} / ${worldAngleDeg.toFixed(1)}°`,
+    `SLOT ${weapon.slotIndex + 1} / ${weaponName} / ${formatWeaponStat(worldAngleDeg)}°`,
     `RARITY ${weapon.rarity.toUpperCase()} / LEVEL ${weapon.level}`,
   ];
   lines.push(...weapon.activeMilestones.map(formatMilestone));
@@ -24,30 +24,30 @@ export function getWeaponSlotReadoutLines(
   switch (weapon.weaponType) {
     case "gatling":
       lines.push(
-        `DAMAGE ${formatDamage(weapon.damage)} / SHOT`,
+        `DAMAGE ${formatWeaponStat(weapon.damage)} / SHOT`,
         `TARGETS x${weapon.maxTargets}`,
       );
       break;
     case "scatter":
       lines.push(
-        `DAMAGE ${formatDamage(weapon.damage)} / PELLET x${weapon.pelletCount}`,
+        `DAMAGE ${formatWeaponStat(weapon.damage)} / PELLET x${weapon.pelletCount}`,
       );
       break;
     case "railgun":
       lines.push(
-        `DAMAGE ${formatDamage(weapon.damage)} / HIT / MAX ${weapon.maxHits} HITS`,
+        `DAMAGE ${formatWeaponStat(weapon.damage)} / HIT / MAX ${weapon.maxHits} HITS`,
       );
       break;
     case "tesla":
       lines.push(
-        `DAMAGE ${formatDamage(weapon.damage)} / HIT / MAX ${weapon.maxJumps} JUMPS`,
+        `DAMAGE ${formatWeaponStat(weapon.damage)} / HIT / MAX ${weapon.maxJumps} JUMPS`,
       );
       break;
   }
 
   lines.push(
-    `COOLDOWN ${Math.round(weapon.cooldownMs)} MS`,
-    `RANGE ${weapon.range} / CONE ${weapon.sectorAngleDeg}°`,
+    `COOLDOWN ${formatWeaponStat(weapon.cooldownMs)} MS`,
+    `RANGE ${formatWeaponStat(weapon.range)} / CONE ${formatWeaponStat(weapon.sectorAngleDeg)}°`,
   );
   return lines;
 }
@@ -102,10 +102,10 @@ function formatAffixEffect(
   }
 }
 
-function formatDamage(damage: number): string {
-  return Number.isInteger(damage) ? `${damage}` : `${Number(damage.toFixed(1))}`;
+export function formatWeaponStat(value: number): string {
+  return String(Number(value.toFixed(2)));
 }
 
-function formatPercent(value: number): number {
-  return Math.round(value * 100);
+function formatPercent(value: number): string {
+  return formatWeaponStat(value * 100);
 }

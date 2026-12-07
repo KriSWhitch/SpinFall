@@ -94,7 +94,7 @@ describe("pointer gesture model", () => {
     expect(completePointerGesture(start, 5)).toBeNull();
   });
 
-  it("recognizes horizontal arena rotation and rejects vertical movement", () => {
+  it("recognizes a touch swipe after vertical movement without treating it as a tap", () => {
     const start = beginPointerGesture(
       8,
       "touch",
@@ -129,20 +129,31 @@ describe("pointer gesture model", () => {
 
     expect(horizontal.gesture.mode).toBe("rotating");
     expect(horizontal.rotationDeltaX).toBe(20);
-    expect(vertical.gesture.mode).toBe("cancelled");
+    expect(vertical.gesture.mode).toBe("awaiting-horizontal");
     expect(vertical.rotationDeltaX).toBe(0);
+    expect(completePointerGesture(vertical.gesture, 9)?.type).toBe("cancelled");
+    const turned = movePointerGesture(
+      vertical.gesture,
+      9,
+      { x: 5, y: 31 },
+      { canDrag: false, canRotate: true },
+    );
+    expect(turned.gesture.mode).toBe("rotating");
+    expect(turned.rotationDeltaX).toBe(-5);
   });
 
   it("reports incremental rotation deltas before release without a final accumulated delta", () => {
+    const source = { type: "arena", tapSlotIndex: 2 } as const;
     const start = beginPointerGesture(
       12,
       "touch",
-      { type: "arena" },
+      source,
       { x: 10, y: 10 },
     );
     if (!start) {
       throw new Error("Expected a valid pointer gesture.");
     }
+    expect(completePointerGesture(start, 12)).toEqual({ type: "tap", source });
 
     const firstMove = movePointerGesture(
       start,

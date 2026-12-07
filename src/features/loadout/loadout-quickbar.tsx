@@ -48,12 +48,11 @@ export function LoadoutQuickbar({
   const inspectedCellIndex =
     draggedSource !== null
       ? null
-      : selectedCellIndex ??
-        (inspection.trigger === "hover"
+      : (inspection.trigger === "hover"
           ? inspection.hoveredCellIndex
           : inspection.trigger === "focus"
             ? inspection.focusedCellIndex
-            : null);
+            : null) ?? selectedCellIndex;
   const inspectedDetails = useMemo(
     () =>
       inspectedCellIndex === null
@@ -168,14 +167,20 @@ export function LoadoutQuickbar({
             aria-pressed={selectedCellIndex === index}
             aria-keyshortcuts={index === 9 ? "0" : String(index + 1)}
             draggable={false}
-            onMouseEnter={() => {
+            onPointerEnter={(event) => {
+              if (event.pointerType === "touch") {
+                return;
+              }
               setInspection((current) => ({
                 ...current,
                 hoveredCellIndex: cell ? index : null,
                 trigger: "hover",
               }));
             }}
-            onMouseLeave={() => {
+            onPointerLeave={(event) => {
+              if (event.pointerType === "touch") {
+                return;
+              }
               setInspection((current) => ({
                 ...current,
                 hoveredCellIndex: null,
@@ -187,7 +192,10 @@ export function LoadoutQuickbar({
                     : current.trigger,
               }));
             }}
-            onFocus={() => {
+            onFocus={(event) => {
+              if (!event.currentTarget.matches(":focus-visible")) {
+                return;
+              }
               setInspection((current) => ({
                 ...current,
                 focusedCellIndex: cell ? index : null,
@@ -264,13 +272,11 @@ export function LoadoutQuickbar({
           </div>,
           document.body,
         )}
-      {message && (
-        <p className="m-0 font-mono text-[clamp(12px,0.8vw,16px)] text-[#c1d0da]" aria-live="polite">
-          {message}
-        </p>
-      )}
+      <p className="m-0 h-8 overflow-auto [overflow-wrap:anywhere] font-mono text-xs leading-4 text-[#c1d0da]" aria-live="polite">
+        {message}
+      </p>
       <div className="flex items-center justify-between gap-3 max-[640px]:items-stretch max-[640px]:flex-col max-[640px]:gap-1.5">
-        <p className="m-0 text-[12px] text-[#b7c8d4]">
+        <p className="m-0 h-8 overflow-auto [overflow-wrap:anywhere] text-xs leading-4 text-[#b7c8d4]">
           {forgeableWeaponCount > 0
             ? "Duplicate weapons can be fused or reforged while ready or paused."
             : "Find two copies of the same weapon type to unlock fusion and reforge."}

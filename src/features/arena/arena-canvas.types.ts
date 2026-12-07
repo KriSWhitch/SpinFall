@@ -12,7 +12,6 @@ export interface ArenaCanvasController {
   draw(frame: ArenaRenderState): void;
   getViewport(): CanvasViewport | null;
   getSlotIndexAt(clientX: number, clientY: number): number | null;
-  getOccupiedSlotIndexAt(clientX: number, clientY: number): number | null;
 }
 
 export interface ArenaCanvasProps {

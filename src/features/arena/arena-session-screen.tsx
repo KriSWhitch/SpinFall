@@ -100,6 +100,7 @@ export function ArenaSessionScreen({
     useState<DraggedItemPreviewState | null>(null);
   const [selectedLoadoutSource, setSelectedLoadoutSource] =
     useState<ArenaLoadoutDragSource | null>(null);
+  const [inspectedCombatSlotIndex, setInspectedCombatSlotIndex] = useState<number | null>(null);
   const [loadoutNotice, setLoadoutNotice] = useState("");
   const [weaponPreview, setWeaponPreview] =
     useState<ArenaWeaponSectorPreview | null>(null);
@@ -236,10 +237,15 @@ export function ArenaSessionScreen({
       switch (event.type) {
         case "run-started":
           setPhase("running");
+          setSelectedLoadoutSource(null);
+          setLoadoutNotice("");
           setRunResult(null);
           break;
         case "run-restarted":
           setPhase("running");
+          setInspectedCombatSlotIndex(null);
+          setSelectedLoadoutSource(null);
+          setLoadoutNotice("");
           setRunResult(null);
           setRewardChoices([]);
           setSelectedRewardOptionIndex(null);
@@ -254,9 +260,12 @@ export function ArenaSessionScreen({
           break;
         case "run-paused":
           setPhase("paused");
+          setInspectedCombatSlotIndex(null);
           break;
         case "run-resumed":
           setPhase("running");
+          setSelectedLoadoutSource(null);
+          setLoadoutNotice("");
           break;
         case "run-defeated":
           setPhase("ended");
@@ -721,6 +730,16 @@ export function ArenaSessionScreen({
   };
 
   const handleCanvasSlotClick = (slotIndex: number): void => {
+    if (phase === "running") {
+      setInspectedCombatSlotIndex((current) =>
+        loadout.weaponSlots[slotIndex] && current !== slotIndex ? slotIndex : null,
+      );
+      return;
+    }
+    if (phase === "ended") {
+      return;
+    }
+
     if (selectedLoadoutSource?.type === "stash") {
       if (requestQuickFusion(selectedLoadoutSource.index, slotIndex)) {
         return;
@@ -834,7 +853,7 @@ export function ArenaSessionScreen({
   const getPointerGestureStart = (
     event: ReactPointerEvent<HTMLElement>,
   ): {
-    readonly source: ArenaLoadoutDragSource | { readonly type: "arena" };
+    readonly source: ActivePointerGesture["source"];
     readonly captureTarget: HTMLElement;
   } | null => {
     if (!(event.target instanceof Element)) {
@@ -859,7 +878,7 @@ export function ArenaSessionScreen({
     if (!canvas || !surface?.contains(canvas)) {
       return null;
     }
-    const slotIndex = canvasControllerRef.current?.getOccupiedSlotIndexAt(
+    const slotIndex = canvasControllerRef.current?.getSlotIndexAt(
       event.clientX,
       event.clientY,
     ) ?? null;
@@ -867,7 +886,9 @@ export function ArenaSessionScreen({
       source:
         slotIndex === null
           ? { type: "arena" }
-          : { type: "slot", index: slotIndex },
+          : phase !== "running" && loadout.weaponSlots[slotIndex]
+            ? { type: "slot", index: slotIndex }
+            : { type: "arena", tapSlotIndex: slotIndex },
       captureTarget: canvas,
     };
   };
@@ -947,9 +968,16 @@ export function ArenaSessionScreen({
       return;
     }
 
+    try {
+      start.captureTarget.setPointerCapture(event.pointerId);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "NotFoundError") {
+        return;
+      }
+      throw error;
+    }
     pointerGestureRef.current = gesture;
     pointerCaptureTargetRef.current = start.captureTarget;
-    start.captureTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerMove = (
@@ -971,13 +999,6 @@ export function ArenaSessionScreen({
         : gesture.source.type === "slot"
           ? loadout.weaponSlots[gesture.source.index] !== null
           : false;
-    const startSlotIndex =
-      gesture.source.type === "arena"
-        ? canvasControllerRef.current?.getSlotIndexAt(
-            gesture.start.x,
-            gesture.start.y,
-          )
-        : null;
     const moved = movePointerGesture(
       gesture,
       event.pointerId,
@@ -987,8 +1008,7 @@ export function ArenaSessionScreen({
         canRotate:
           phase === "running" &&
           !settingsOpen &&
-          rewardChoices.length === 0 &&
-          startSlotIndex === null,
+          rewardChoices.length === 0,
       },
     );
     pointerGestureRef.current = moved.gesture;
@@ -1043,13 +1063,6 @@ export function ArenaSessionScreen({
         : gesture.source.type === "slot"
           ? loadout.weaponSlots[gesture.source.index] !== null
           : false;
-    const startSlotIndex =
-      gesture.source.type === "arena"
-        ? canvasControllerRef.current?.getSlotIndexAt(
-            gesture.start.x,
-            gesture.start.y,
-          )
-        : null;
     const moved = movePointerGesture(
       gesture,
       event.pointerId,
@@ -1059,8 +1072,7 @@ export function ArenaSessionScreen({
         canRotate:
           phase === "running" &&
           !settingsOpen &&
-          rewardChoices.length === 0 &&
-          startSlotIndex === null,
+          rewardChoices.length === 0,
       },
     );
     applyArenaRotationDelta(moved.rotationDeltaX);
@@ -1091,16 +1103,23 @@ export function ArenaSessionScreen({
       case "tap":
         if (completion.source.type === "stash") {
           handleQuickbarPointerTap(completion.source.index);
-        } else if (completion.source.type === "slot") {
-          handleCanvasSlotClick(completion.source.index);
         } else {
-          const slotIndex =
-            canvasControllerRef.current?.getSlotIndexAt(
-              event.clientX,
-              event.clientY,
-            ) ?? null;
-          if (slotIndex !== null) {
+          const slotIndex = completion.source.type === "slot"
+            ? completion.source.index
+            : completion.source.tapSlotIndex;
+          if (
+            slotIndex !== undefined &&
+            canvasControllerRef.current?.getSlotIndexAt(event.clientX, event.clientY) === slotIndex
+          ) {
             handleCanvasSlotClick(slotIndex);
+          } else {
+            if (phase === "running") {
+              setInspectedCombatSlotIndex(null);
+            }
+            if (selectedLoadoutSource !== null) {
+              setSelectedLoadoutSource(null);
+              setLoadoutNotice("");
+            }
           }
         }
         break;
@@ -1168,9 +1187,11 @@ export function ArenaSessionScreen({
       ? selectedLoadoutSource.index
       : null;
   const selectedSlotIndex =
-    selectedLoadoutSource?.type === "slot"
-      ? selectedLoadoutSource.index
-      : null;
+    phase === "running"
+      ? inspectedCombatSlotIndex
+      : !isEnded && selectedLoadoutSource?.type === "slot"
+        ? selectedLoadoutSource.index
+        : null;
   const quickbarMessage =
     loadoutNotice ||
     (selectedStashIndex === null

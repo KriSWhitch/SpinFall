@@ -3,7 +3,11 @@ import {
   getSlotWorldAngleDeg,
   TURRET_SLOT_COUNT,
 } from "./turret-angles";
-import { REFERENCE_ARENA_SIZE } from "./canvas-viewport.constants";
+import {
+  REFERENCE_ARENA_SIZE,
+  TURRET_SLOT_ORBIT_RATIO,
+  TURRET_SLOT_RADIUS_RATIO,
+} from "./canvas-viewport.constants";
 import type {
   CanvasBackingSize,
   CanvasClientRect,
@@ -169,6 +173,34 @@ export function getSlotAtPoint(
   }
 
   return selectedSlot;
+}
+
+export function getTurretBodySlotAtPoint(
+  point: CanvasPoint,
+  width: number,
+  height: number,
+  turretAngleDeg: number,
+): number | null {
+  const arenaSize = Math.min(width, height);
+  const orbitRadius = arenaSize * TURRET_SLOT_ORBIT_RATIO;
+  const radius = arenaSize * TURRET_SLOT_RADIUS_RATIO;
+  const slotIndex = getSlotAtPoint(point, width, height, turretAngleDeg, orbitRadius, radius);
+  if (slotIndex === null) {
+    return null;
+  }
+
+  const center = getTurretSlotCenter(width, height, turretAngleDeg, slotIndex, orbitRadius);
+  const angleRad = (getSlotWorldAngleDeg(turretAngleDeg, slotIndex) * Math.PI) / 180;
+  const apothem = radius * Math.cos(Math.PI / 6);
+  for (let edge = 0; edge < 6; edge += 1) {
+    const normal = angleRad + ((edge + 0.5) * Math.PI) / 3;
+    const projection = (point.x - center.x) * Math.cos(normal) +
+      (point.y - center.y) * Math.sin(normal);
+    if (projection > apothem) {
+      return null;
+    }
+  }
+  return slotIndex;
 }
 
 export function getOccupiedWeaponSlotAtPoint(

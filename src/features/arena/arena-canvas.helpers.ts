@@ -3,6 +3,7 @@ import type {
   WeaponSlotRenderState,
 } from "@/game/arena/arena-render-state.types";
 import { getSlotWorldAngleDeg } from "@/game/engine/turret-angles";
+import { formatWeaponStat } from "@/game/arena/rendering/weapon-readout.helpers";
 
 export function getCanvasLabel(
   sectors: readonly WeaponSector[],
@@ -13,9 +14,9 @@ export function getCanvasLabel(
   const weapon = weaponSlots.find((item) => item.slotIndex === slotIndex);
   if (weapon?.weaponType === "amplifier") {
     const milestones = weapon.activeMilestones
-      .map((milestone) => `${milestone.kind.replaceAll("-", " ")} ${milestone.amount}`)
+      .map((milestone) => `${milestone.kind.replaceAll("-", " ")} ${formatWeaponStat(milestone.amount)}`)
       .join(", ");
-    return `Arena with six turret slots. Slot ${weapon.slotIndex + 1}, Amplifier, ${weapon.rarity} rarity, level ${weapon.level}, +${Math.round(weapon.damageBonus * 100)}% damage and +${Math.round(weapon.attackSpeedBonus * 100)}% attack speed${milestones ? `, milestones ${milestones}` : ""}, no direct attack or cooldown.`;
+    return `Arena with six turret slots. Slot ${weapon.slotIndex + 1}, Amplifier, ${weapon.rarity} rarity, level ${weapon.level}, +${formatWeaponStat(weapon.damageBonus * 100)}% damage and +${formatWeaponStat(weapon.attackSpeedBonus * 100)}% attack speed${milestones ? `, milestones ${milestones}` : ""}, no direct attack or cooldown.`;
   }
 
   const sector = sectors.find((item) => item.slotIndex === slotIndex);
@@ -28,16 +29,17 @@ export function getCanvasLabel(
   }
 
   const angleDeg = getSlotWorldAngleDeg(turretAngleDeg, sector.slotIndex);
+  const damage = formatWeaponStat(weapon.damage);
   const weaponDetails =
     weapon.weaponType === "scatter"
-      ? `${weapon.damage} damage per pellet, ${weapon.pelletCount} pellets`
+      ? `${damage} damage per pellet, ${weapon.pelletCount} pellets`
       : weapon.weaponType === "railgun"
-        ? `${weapon.damage} damage per hit, up to ${weapon.maxHits} hits`
+        ? `${damage} damage per hit, up to ${weapon.maxHits} hits`
         : weapon.weaponType === "tesla"
-          ? `${weapon.damage} damage per hit, up to ${weapon.maxJumps} jumps`
-          : `${weapon.damage} damage per shot, up to ${weapon.maxTargets} targets`;
+          ? `${damage} damage per hit, up to ${weapon.maxJumps} jumps`
+          : `${damage} damage per shot, up to ${weapon.maxTargets} targets`;
   const milestones = weapon.activeMilestones
-    .map((milestone) => `${milestone.kind.replaceAll("-", " ")} ${milestone.amount}`)
+    .map((milestone) => `${milestone.kind.replaceAll("-", " ")} ${formatWeaponStat(milestone.amount)}`)
     .join(", ");
-  return `Arena with six turret slots. Slot ${sector.slotIndex + 1}, ${weapon.weaponType}, ${weapon.rarity} rarity, level ${weapon.level}, ${weaponDetails}${milestones ? `, milestones ${milestones}` : ""}, ${Math.round(weapon.cooldownMs)} millisecond cooldown, bearing ${angleDeg.toFixed(1)} degrees, range ${sector.range}, sector ${sector.angleDeg} degrees.`;
+  return `Arena with six turret slots. Slot ${sector.slotIndex + 1}, ${weapon.weaponType}, ${weapon.rarity} rarity, level ${weapon.level}, ${weaponDetails}${milestones ? `, milestones ${milestones}` : ""}, ${formatWeaponStat(weapon.cooldownMs)} millisecond cooldown, bearing ${formatWeaponStat(angleDeg)} degrees, range ${formatWeaponStat(sector.range)}, sector ${formatWeaponStat(sector.angleDeg)} degrees.`;
 }

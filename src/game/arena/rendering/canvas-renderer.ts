@@ -1,4 +1,5 @@
 import { CORE_CONFIG } from "../../config/game-config";
+import { TURRET_SLOT_ORBIT_RATIO, TURRET_SLOT_RADIUS_RATIO } from "../../engine/canvas-viewport.constants";
 import { getSlotWorldAngleDeg } from "../../engine/turret-angles";
 import type { ArenaRenderOptions } from "../arena-render-state.types";
 import { drawEclipseAtmosphere, drawEclipseDarkness, drawEclipseObjectives, drawGrid } from "./arena-scene-renderer";
@@ -37,8 +38,8 @@ export function renderArena(
   const centerX = width / 2;
   const centerY = height / 2;
   const arenaRadius = Math.min(width, height) * 0.46;
-  const slotOrbitRadius = Math.min(width, height) * 0.27;
-  const slotRadius = Math.min(width, height) * 0.045;
+  const slotOrbitRadius = Math.min(width, height) * TURRET_SLOT_ORBIT_RATIO;
+  const slotRadius = Math.min(width, height) * TURRET_SLOT_RADIUS_RATIO;
   const coreRadius = Math.min(width, height) * CORE_CONFIG.radiusRatio;
 
   context.clearRect(0, 0, width, height);

@@ -8,6 +8,7 @@ import {
   getOccupiedWeaponSlotAtPoint,
   getSectorAtPoint,
   getSlotAtPoint,
+  getTurretBodySlotAtPoint,
   getTurretSlotCenter,
   getVisibleHoveredSlotIndex,
 } from "../../../src/game/engine/canvas-viewport";
@@ -15,6 +16,23 @@ import { getSlotWorldAngleDeg } from "../../../src/game/engine/turret-angles";
 import { WEAPON_CONFIGS } from "../../../src/game/config/game-config";
 
 describe("Canvas viewport", () => {
+  it("hits the rotated turret body but not the surrounding area", () => {
+    const width = 840;
+    const height = 1000;
+    const turretAngle = 25;
+    const slotIndex = 1;
+    const center = getTurretSlotCenter(width, height, turretAngle, slotIndex, width * 0.27);
+    const normal = (getSlotWorldAngleDeg(turretAngle, slotIndex) + 30) * Math.PI / 180;
+    const pointAt = (distance: number) => ({
+      x: center.x + Math.cos(normal) * distance,
+      y: center.y + Math.sin(normal) * distance,
+    });
+
+    expect(getTurretBodySlotAtPoint(pointAt(32), width, height, turretAngle)).toBe(slotIndex);
+    expect(getTurretBodySlotAtPoint(pointAt(35), width, height, turretAngle)).toBeNull();
+    expect(getTurretBodySlotAtPoint(pointAt(44), width, height, turretAngle)).toBeNull();
+  });
+
   it("scales the backing store by device pixel ratio", () => {
     expect(getCanvasBackingSize(900, 600, 2)).toEqual({
       width: 1800,

@@ -11,7 +11,7 @@ This repository is also a **demonstration project for learning OpenSpec**. Its f
 <details>
 <summary><b>Click here to see a gameplay video</b></summary>
 
-https://github.com/user-attachments/assets/31ae9f96-8bd7-493e-a77e-5fa4f54d452a
+https://github.com/user-attachments/assets/bbca1063-aeaa-464a-8929-4bfa4229622c
 </details>
 
 ## ✨ Highlights

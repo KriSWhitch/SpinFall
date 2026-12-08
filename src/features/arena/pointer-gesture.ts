@@ -17,29 +17,34 @@ export interface PointerGestureSample {
 }
 
 export function attachArenaTouchInput(
-  canvas: HTMLCanvasElement,
-  onInput: (type: ArenaTouchEventType, sample: PointerGestureSample) => void,
+  surface: HTMLElement,
+  onInput: (
+    type: ArenaTouchEventType,
+    sample: PointerGestureSample,
+    target: EventTarget,
+  ) => boolean,
 ): () => void {
   const types = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
   const handleTouch = (event: TouchEvent): void => {
-    if (event.cancelable) {
-      event.preventDefault();
-    }
     for (const touch of Array.from(event.changedTouches)) {
-      onInput(event.type as ArenaTouchEventType, {
-        pointerId: 2 ** 32 + (touch.identifier >>> 0),
-        clientX: touch.clientX,
-        clientY: touch.clientY,
-      });
+      if (
+        onInput(event.type as ArenaTouchEventType, {
+          pointerId: 2 ** 32 + (touch.identifier >>> 0),
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+        }, touch.target) && event.cancelable
+      ) {
+        event.preventDefault();
+      }
     }
   };
 
   for (const type of types) {
-    canvas.addEventListener(type, handleTouch, { passive: false });
+    surface.addEventListener(type, handleTouch, { passive: false });
   }
   return () => {
     for (const type of types) {
-      canvas.removeEventListener(type, handleTouch);
+      surface.removeEventListener(type, handleTouch);
     }
   };
 }

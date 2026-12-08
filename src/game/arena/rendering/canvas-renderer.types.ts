@@ -15,6 +15,7 @@ export type ArenaCanvasContext = Pick<
   | "lineTo"
   | "lineWidth"
   | "moveTo"
+  | "rect"
   | "restore"
   | "save"
   | "setLineDash"

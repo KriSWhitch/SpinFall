@@ -46,10 +46,6 @@ export function renderArena(
   context.fillStyle = "#07111c";
   context.fillRect(0, 0, width, height);
   drawGrid(context, width, height);
-  if (eclipse) {
-    drawEclipseDarkness(context, width, height, eclipse.visibilityRadius);
-    drawEclipseAtmosphere(context, width, height, eclipse);
-  }
 
   for (const sector of sectors) {
     if (sector.slotIndex === highlightedSlotIndex) {
@@ -82,9 +78,6 @@ export function renderArena(
   drawWeaponSlotLayer(context, weaponSlotLayerOptions, "background");
 
   drawEnemies(context, enemies, eclipse, centerX, centerY);
-  if (eclipse) {
-    drawEclipseObjectives(context, eclipse);
-  }
   drawWeaponAttackEffects(context, weaponAttackEffects);
   drawRewardPickups(context, rewardPickups);
 
@@ -115,6 +108,12 @@ export function renderArena(
   context.setLineDash([3, 7]);
   context.stroke();
   context.setLineDash([]);
+
+  if (eclipse) {
+    drawEclipseDarkness(context, width, height, eclipse.visibilityRadius);
+    drawEclipseAtmosphere(context, width, height, eclipse);
+    drawEclipseObjectives(context, eclipse);
+  }
 
   context.beginPath();
   context.arc(centerX, centerY, coreRadius, 0, Math.PI * 2);

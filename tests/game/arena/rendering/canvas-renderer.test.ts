@@ -134,6 +134,7 @@ function createRecordingContext() {
     lineTo: vi.fn(),
     lineWidth: 1,
     moveTo: vi.fn(),
+    rect: vi.fn(),
     restore: vi.fn(() => {
       const savedAlpha = alphaStack.pop();
       if (savedAlpha !== undefined) {
@@ -914,9 +915,11 @@ describe("arena enemy render state", () => {
     );
   });
 
-  it("darkens the arena, fades distant enemies, and illuminates Eclipse targets", () => {
-    const { context, fillStyles, arcs, texts, alphaValues } =
+  it.each([[600, 600], [600, 1000]])("hides enemies outside the Eclipse spotlight on a %sx%s arena", (width, height) => {
+    const { context, fillStyles, fills, arcs, texts, alphaValues } =
       createRecordingContext();
+    const centerX = width / 2;
+    const centerY = height / 2;
     const eclipse = {
       visibilityRadius: 138,
       boss: {
@@ -938,21 +941,25 @@ describe("arena enemy render state", () => {
       ],
     };
     renderArena(context, {
-      width: 600,
-      height: 600,
+      width,
+      height,
       turretAngleDeg: 0,
       sectors: [],
       weaponSlots: [],
       enemies: [
-        toArenaEnemyRenderState(createEnemy("swarmer", 500, 300)),
-        toArenaEnemyRenderState(createEnemy("swarmer", 350, 300)),
+        toArenaEnemyRenderState(createEnemy("swarmer", centerX + 139, centerY)),
+        toArenaEnemyRenderState(createEnemy("swarmer", centerX + 138, centerY)),
       ],
       eclipse,
     });
 
     expect(fillStyles).toContain("rgba(1, 4, 12, 0.78)");
-    expect(alphaValues).toContain(0.035);
-    expect(alphaValues).toContain(1);
+    expect(context.rect).toHaveBeenCalledWith(0, 0, width, height);
+    expect(context.fill).toHaveBeenCalledWith("evenodd");
+    expect(arcs).toContainEqual({ x: centerX, y: centerY, radius: 138 });
+    expect(fills.filter(({ style }) => style === "#9f284a")).toEqual([
+      { style: "#9f284a", alpha: 1 },
+    ]);
     expect(alphaValues.some((alpha) => alpha > 0.08 && alpha < 0.17)).toBe(
       true,
     );

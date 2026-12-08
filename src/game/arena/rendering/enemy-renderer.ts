@@ -10,19 +10,13 @@ export function drawEnemies(
   centerY: number,
 ): void {
   for (const enemy of enemies) {
-    if (eclipse) {
-      const distanceFromCore = Math.hypot(
-        enemy.x - centerX,
-        enemy.y - centerY,
-      );
-      context.save();
-      context.globalAlpha =
-        distanceFromCore > eclipse.visibilityRadius ? 0.035 : 1;
+    if (
+      eclipse &&
+      Math.hypot(enemy.x - centerX, enemy.y - centerY) > eclipse.visibilityRadius
+    ) {
+      continue;
     }
     drawEnemy(context, enemy);
-    if (eclipse) {
-      context.restore();
-    }
   }
 }
 

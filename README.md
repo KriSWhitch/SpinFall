@@ -40,6 +40,20 @@ https://github.com/user-attachments/assets/bbca1063-aeaa-464a-8929-4bfa4229622c
 | **Space** | Pause or resume |
 | **Escape** | Open or close run options |
 
+#### 📱 Mobile Controls
+
+| Gesture | Action |
+| --- | --- |
+| **Swipe** across the arena | Rotate the platform during combat |
+| **Tap** a stash item | View item details |
+| **Tap** an item, then a turret slot | Equip a weapon or apply a chip |
+| **Drag** an item onto a turret slot | Equip a weapon or apply a chip |
+| **Tap** a turret weapon, then a stash cell | Return the weapon to the stash |
+| **Drag** a turret weapon to the stash | Return the weapon to the stash |
+| **Drop** a weapon onto another stash weapon | Swap their positions |
+
+Loadout changes are available before a run starts or while the game is paused.
+
 ### 👾 Enemy Roles
 
 | Enemy | Role |

@@ -11,7 +11,7 @@ export interface CanvasViewport {
 export interface ArenaCanvasController {
   draw(frame: ArenaRenderState): void;
   getViewport(): CanvasViewport | null;
-  getSlotIndexAt(clientX: number, clientY: number): number | null;
+  getSlotIndexAt(clientX: number, clientY: number, isTouch?: boolean): number | null;
 }
 
 export interface ArenaCanvasProps {

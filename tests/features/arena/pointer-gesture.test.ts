@@ -13,19 +13,26 @@ import {
 } from "../../../src/features/arena/pointer-gesture";
 
 describe("pointer gesture model", () => {
-  it("delivers native touch samples independently of pointer capture and cancels browser gestures", () => {
-    const canvas = new EventTarget() as HTMLCanvasElement;
+  it("delegates native touch to the original source and prevents defaults only for handled touches", () => {
+    const surface = new EventTarget() as HTMLElement;
+    const stashCell = new EventTarget();
+    const control = new EventTarget();
     const samples: unknown[] = [];
-    const detach = attachArenaTouchInput(canvas, (type, sample) => {
+    const detach = attachArenaTouchInput(surface, (type, sample, target) => {
+      if (target !== stashCell) {
+        return false;
+      }
       samples.push({ type, ...sample });
+      return true;
     });
-    const dispatch = (type: string, clientX: number): boolean => {
+    const dispatch = (type: string, clientX: number, target = stashCell): boolean => {
       const event = Object.assign(new Event(type, { cancelable: true }), {
-        changedTouches: [{ identifier: 3, clientX, clientY: 24 }],
+        changedTouches: [{ identifier: 3, clientX, clientY: 24, target }],
       });
-      return canvas.dispatchEvent(event);
+      return surface.dispatchEvent(event);
     };
 
+    expect(dispatch("touchstart", 10, control)).toBe(true);
     expect(dispatch("touchstart", 10)).toBe(false);
     expect(dispatch("touchmove", 30)).toBe(false);
     expect(dispatch("touchcancel", 30)).toBe(false);

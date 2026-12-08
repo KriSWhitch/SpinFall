@@ -733,17 +733,25 @@ export function ArenaSessionScreen({
     );
   };
 
+  const isLoadoutInteractionBlocked =
+    phase === "ended" ||
+    settingsOpen ||
+    rewardChoices.length > 0 ||
+    forgeDialogOpen ||
+    pendingQuickFusion !== null;
+  const isLoadoutEditable =
+    !isLoadoutInteractionBlocked && (phase === "ready" || phase === "paused");
+
   const handleCanvasSlotClick = (slotIndex: number): void => {
+    if (isLoadoutInteractionBlocked) {
+      return;
+    }
     if (phase === "running") {
       setInspectedCombatSlotIndex((current) =>
         loadout.weaponSlots[slotIndex] && current !== slotIndex ? slotIndex : null,
       );
       return;
     }
-    if (phase === "ended") {
-      return;
-    }
-
     if (selectedLoadoutSource?.type === "stash") {
       if (requestQuickFusion(selectedLoadoutSource.index, slotIndex)) {
         return;
@@ -779,7 +787,10 @@ export function ArenaSessionScreen({
   };
 
   const handleQuickbarPointerTap = (stashIndex: number): void => {
-    if (selectedLoadoutSource?.type === "slot") {
+    if (isLoadoutInteractionBlocked) {
+      return;
+    }
+    if (isLoadoutEditable && selectedLoadoutSource?.type === "slot") {
       handleStashDrop(stashIndex, selectedLoadoutSource);
       return;
     }
@@ -857,11 +868,12 @@ export function ArenaSessionScreen({
   const getPointerGestureStart = (
     target: EventTarget | null,
     point: PointerGestureSample,
+    pointerType: string,
   ): {
     readonly source: ActivePointerGesture["source"];
     readonly captureTarget: HTMLElement;
   } | null => {
-    if (!(target instanceof Element)) {
+    if (isLoadoutInteractionBlocked || !(target instanceof Element)) {
       return null;
     }
 
@@ -886,6 +898,7 @@ export function ArenaSessionScreen({
     const slotIndex = canvasControllerRef.current?.getSlotIndexAt(
       point.clientX,
       point.clientY,
+      pointerType === "touch",
     ) ?? null;
     return {
       source:
@@ -901,6 +914,7 @@ export function ArenaSessionScreen({
   const getPointerTargetAt = (
     clientX: number,
     clientY: number,
+    pointerType: PointerType,
   ): PointerGestureTarget | null => {
     const surface = gestureSurfaceRef.current;
     const element = document.elementFromPoint(clientX, clientY);
@@ -920,7 +934,7 @@ export function ArenaSessionScreen({
       "[data-arena-surface='true']",
     );
     const slotIndex = canvas && surface.contains(canvas)
-      ? canvasControllerRef.current?.getSlotIndexAt(clientX, clientY) ?? null
+      ? canvasControllerRef.current?.getSlotIndexAt(clientX, clientY, pointerType === "touch") ?? null
       : null;
     return slotIndex === null ? null : { type: "slot", index: slotIndex };
   };
@@ -955,12 +969,13 @@ export function ArenaSessionScreen({
   ): void => {
     if (
       pointerGestureRef.current !== null ||
+      event.pointerType === "touch" ||
       (event.pointerType === "mouse" && event.button !== 0)
     ) {
       return;
     }
-    const start = getPointerGestureStart(event.target, event);
-    if (!start || (event.pointerType === "touch" && start.captureTarget instanceof HTMLCanvasElement)) {
+    const start = getPointerGestureStart(event.target, event, event.pointerType);
+    if (!start) {
       return;
     }
     const gesture = beginPointerGesture(
@@ -992,12 +1007,6 @@ export function ArenaSessionScreen({
     if (!gesture || gesture.pointerId !== event.pointerId) {
       return;
     }
-    const isLoadoutEditable =
-      (phase === "ready" || phase === "paused") &&
-      !settingsOpen &&
-      rewardChoices.length === 0 &&
-      !forgeDialogOpen &&
-      pendingQuickFusion === null;
     const sourceHasItem =
       gesture.source.type === "stash"
         ? loadout.stash[gesture.source.index] !== null
@@ -1028,7 +1037,7 @@ export function ArenaSessionScreen({
           event.clientY,
         );
       }
-      const target = getPointerTargetAt(event.clientX, event.clientY);
+      const target = getPointerTargetAt(event.clientX, event.clientY, gesture.pointerType);
       const updated = setPointerGestureTarget(
         moved.gesture,
         event.pointerId,
@@ -1056,12 +1065,6 @@ export function ArenaSessionScreen({
       return;
     }
 
-    const isLoadoutEditable =
-      (phase === "ready" || phase === "paused") &&
-      !settingsOpen &&
-      rewardChoices.length === 0 &&
-      !forgeDialogOpen &&
-      pendingQuickFusion === null;
     const sourceHasItem =
       gesture.source.type === "stash"
         ? loadout.stash[gesture.source.index] !== null
@@ -1082,8 +1085,8 @@ export function ArenaSessionScreen({
     );
     applyArenaRotationDelta(moved.rotationDeltaX);
     const target =
-      moved.gesture.mode === "dragging"
-        ? getPointerTargetAt(event.clientX, event.clientY)
+      moved.gesture.mode === "dragging" && isLoadoutEditable
+        ? getPointerTargetAt(event.clientX, event.clientY, gesture.pointerType)
         : null;
     const completedGesture = setPointerGestureTarget(
       moved.gesture,
@@ -1114,7 +1117,11 @@ export function ArenaSessionScreen({
             : completion.source.tapSlotIndex;
           if (
             slotIndex !== undefined &&
-            canvasControllerRef.current?.getSlotIndexAt(event.clientX, event.clientY) === slotIndex
+            canvasControllerRef.current?.getSlotIndexAt(
+              event.clientX,
+              event.clientY,
+              gesture.pointerType === "touch",
+            ) === slotIndex
           ) {
             handleCanvasSlotClick(slotIndex);
           } else {
@@ -1154,27 +1161,31 @@ export function ArenaSessionScreen({
   };
 
   const handleArenaTouchInput = useEffectEvent((
-    canvas: HTMLCanvasElement,
     type: ArenaTouchEventType,
     sample: PointerGestureSample,
-  ): void => {
+    target: EventTarget,
+  ): boolean => {
+    if (type !== "touchstart" && pointerGestureRef.current?.pointerId !== sample.pointerId) {
+      return false;
+    }
     switch (type) {
       case "touchstart": {
         if (pointerGestureRef.current !== null) {
-          return;
+          return false;
         }
-        const start = getPointerGestureStart(canvas, sample);
+        const start = getPointerGestureStart(target, sample, "touch");
         if (!start) {
-          return;
+          return false;
         }
         const gesture = beginPointerGesture(sample.pointerId, "touch", start.source, {
           x: sample.clientX,
           y: sample.clientY,
         });
-        if (gesture) {
-          pointerGestureRef.current = gesture;
-          pointerCaptureTargetRef.current = canvas;
+        if (!gesture) {
+          return false;
         }
+        pointerGestureRef.current = gesture;
+        pointerCaptureTargetRef.current = start.captureTarget;
         break;
       }
       case "touchmove":
@@ -1187,14 +1198,13 @@ export function ArenaSessionScreen({
         handleLostPointerCapture(sample);
         break;
     }
+    return true;
   });
 
   useEffect(() => {
-    const canvas = gestureSurfaceRef.current?.querySelector<HTMLCanvasElement>(
-      "[data-arena-surface='true']",
-    );
-    if (canvas) {
-      return attachArenaTouchInput(canvas, (type, sample) => handleArenaTouchInput(canvas, type, sample));
+    const surface = gestureSurfaceRef.current;
+    if (surface) {
+      return attachArenaTouchInput(surface, (type, sample, target) => handleArenaTouchInput(type, sample, target));
     }
   }, []);
 
@@ -1505,10 +1515,7 @@ export function ArenaSessionScreen({
             rewardChoices.length > 0 ||
             settingsOpen
           }
-          onSelectCell={(index) => {
-            setSelectedLoadoutSource({ type: "stash", index });
-            setLoadoutNotice("");
-          }}
+          onSelectCell={handleQuickbarPointerTap}
           onOpenForge={handleOpenForgeDialog}
         />
       </section>

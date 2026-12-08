@@ -8,8 +8,12 @@ export function drawEclipseDarkness(
   visibilityRadius: number,
 ): void {
   context.save();
+  context.beginPath();
+  context.rect(0, 0, width, height);
+  context.moveTo(width / 2 + visibilityRadius, height / 2);
+  context.arc(width / 2, height / 2, visibilityRadius, 0, Math.PI * 2);
   context.fillStyle = "rgba(1, 4, 12, 0.78)";
-  context.fillRect(0, 0, width, height);
+  context.fill("evenodd");
   context.beginPath();
   context.arc(width / 2, height / 2, visibilityRadius, 0, Math.PI * 2);
   context.strokeStyle = "rgba(103, 232, 249, 0.18)";

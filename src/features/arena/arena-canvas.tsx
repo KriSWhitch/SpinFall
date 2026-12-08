@@ -17,9 +17,11 @@ import {
   clientToCanvasPoint,
   getCanvasBackingSize,
   getCanvasWorldViewport,
+  getSlotAtPoint,
   getTurretBodySlotAtPoint,
   getVisibleHoveredSlotIndex,
 } from "@/game/engine/canvas-viewport";
+import { TURRET_SLOT_ORBIT_RATIO, TURRET_SLOT_RADIUS_RATIO } from "@/game/engine/canvas-viewport.constants";
 import { CORE_CONFIG } from "@/game/config/game-config";
 import type { ArenaCanvasController, ArenaCanvasProps } from "./arena-canvas.types";
 import { getCanvasLabel } from "./arena-canvas.helpers";
@@ -30,6 +32,7 @@ function getSlotIndexAt(
   frame: ArenaRenderState,
   clientX: number,
   clientY: number,
+  isTouch = false,
 ): number | null {
   if (!canvas) {
     return null;
@@ -47,6 +50,12 @@ function getSlotIndexAt(
     clientToCanvasPoint(clientX, clientY, rect),
     viewport.scale,
   );
+  if (isTouch) {
+    const arenaSize = Math.min(viewport.width, viewport.height);
+    const orbitRadius = arenaSize * TURRET_SLOT_ORBIT_RATIO;
+    const hitRadius = Math.min(orbitRadius / 2, arenaSize * TURRET_SLOT_RADIUS_RATIO + 6 / viewport.scale);
+    return getSlotAtPoint(point, viewport.width, viewport.height, frame.turretAngleDeg, orbitRadius, hitRadius);
+  }
   return getTurretBodySlotAtPoint(
     point,
     viewport.width,
@@ -174,8 +183,8 @@ export function ArenaCanvas({
         const viewport = getCanvasWorldViewport(width, height);
         return { width: viewport.width, height: viewport.height };
       },
-      getSlotIndexAt: (clientX, clientY) =>
-        getSlotIndexAt(canvas, frameRef.current, clientX, clientY),
+      getSlotIndexAt: (clientX, clientY, isTouch) =>
+        getSlotIndexAt(canvas, frameRef.current, clientX, clientY, isTouch),
     };
 
     drawRef.current = render;

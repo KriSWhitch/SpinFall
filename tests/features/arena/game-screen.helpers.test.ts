@@ -30,7 +30,7 @@ describe("arena game screen helpers", () => {
 
   it("explains stale loadout operations", () => {
     expect(getLoadoutFailureMessage("stale-operation")).toBe(
-      "The selected weapons changed; reopen the operation and try again.",
+      "The selected weapons changed. Reopen the operation and try again.",
     );
   });
 });

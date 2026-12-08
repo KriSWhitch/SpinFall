@@ -88,7 +88,7 @@ export function getQuickbarInstruction(
   const cell = loadout.stash[selectedStashIndex] ?? null;
   const content = getStashCellContent(cell);
   return cell?.kind === "chip"
-    ? `Selected ${content}. Choose an attacking weapon slot; Amplifiers cannot hold chips.`
+    ? `Selected ${content}. Choose an attacking weapon slot. Amplifiers cannot hold chips.`
     : `Selected ${content}. Choose a drum slot.`;
 }
 

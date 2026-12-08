@@ -71,7 +71,7 @@ export function getLoadoutFailureMessage(
     case "run-not-stopped":
       return "Pause the run before changing equipment.";
     case "cancelled":
-      return "The operation was cancelled; both weapons remain unchanged.";
+      return "The operation was cancelled. Both weapons remain unchanged.";
     case "empty-source":
       return "That source cell or weapon slot is empty.";
     case "source-not-weapon":
@@ -79,7 +79,7 @@ export function getLoadoutFailureMessage(
     case "source-not-chip":
       return "Select a chip stack to apply it to a weapon.";
     case "source-not-attacking-weapon":
-      return "Choose Gatling, Scatter, Railgun, or Tesla; Amplifiers cannot hold chips.";
+      return "Choose Gatling, Scatter, Railgun, or Tesla. Amplifiers cannot hold chips.";
     case "destination-cannot-store-weapon":
       return "Choose an empty stash cell or another weapon slot.";
     case "same-source":
@@ -93,7 +93,7 @@ export function getLoadoutFailureMessage(
     case "invalid-reforge-type":
       return "Choose one of the offered reforge types.";
     case "stale-operation":
-      return "The selected weapons changed; reopen the operation and try again.";
+      return "The selected weapons changed. Reopen the operation and try again.";
     case "duplicate-weapon-id":
       return "That weapon instance already exists.";
   }

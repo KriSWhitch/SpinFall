@@ -75,7 +75,9 @@ export function renderArena(
     highlightedSlotIndex,
     draggedSlotIndex,
   };
-  drawWeaponSlotLayer(context, weaponSlotLayerOptions, "background");
+  if (!eclipse) {
+    drawWeaponSlotLayer(context, weaponSlotLayerOptions, "background");
+  }
 
   drawEnemies(context, enemies, eclipse, centerX, centerY);
   drawWeaponAttackEffects(context, weaponAttackEffects);
@@ -112,6 +114,7 @@ export function renderArena(
   if (eclipse) {
     drawEclipseDarkness(context, width, height, eclipse.visibilityRadius);
     drawEclipseAtmosphere(context, width, height, eclipse);
+    drawWeaponSlotLayer(context, weaponSlotLayerOptions, "background");
     drawEclipseObjectives(context, eclipse);
   }
 

@@ -17,7 +17,7 @@ export const PLAYER_GUIDE_SECTIONS = [
   {
     title: "Eclipse",
     description:
-      "At 5:00, destroy all four stationary Obelisks before the Eclipse boss reaches the core. The boss is invulnerable while any Obelisk survives.",
+      "At 5:00, destroy all four stationary Obelisks before the Eclipse boss reaches the core. Regular enemies are hidden outside the light around the core, but turret slots stay visible. The boss is invulnerable while any Obelisk survives.",
   },
 ] as const;
 

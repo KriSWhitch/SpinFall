@@ -915,8 +915,8 @@ describe("arena enemy render state", () => {
     );
   });
 
-  it.each([[600, 600], [600, 1000]])("hides enemies outside the Eclipse spotlight on a %sx%s arena", (width, height) => {
-    const { context, fillStyles, fills, arcs, texts, alphaValues } =
+  it.each([[600, 600], [600, 1000]])("keeps turret controls visible without expanding the Eclipse spotlight on a %sx%s arena", (width, height) => {
+    const { context, fillStyles, fills, drawOrder, arcs, texts, alphaValues } =
       createRecordingContext();
     const centerX = width / 2;
     const centerY = height / 2;
@@ -944,11 +944,12 @@ describe("arena enemy render state", () => {
       width,
       height,
       turretAngleDeg: 0,
-      sectors: [],
-      weaponSlots: [],
+      sectors: [{ slotIndex: 0, range: 120, angleDeg: 60 }],
+      weaponSlots: WEAPON_SLOT_STATES,
       enemies: [
         toArenaEnemyRenderState(createEnemy("swarmer", centerX + 139, centerY)),
         toArenaEnemyRenderState(createEnemy("swarmer", centerX + 138, centerY)),
+        toArenaEnemyRenderState(createEnemy("tank", centerX + width * 0.27, centerY)),
       ],
       eclipse,
     });
@@ -960,6 +961,25 @@ describe("arena enemy render state", () => {
     expect(fills.filter(({ style }) => style === "#9f284a")).toEqual([
       { style: "#9f284a", alpha: 1 },
     ]);
+    expect(fillStyles).not.toContain("#78350f");
+
+    const maskIndex = drawOrder.findIndex(({ style }) => style === "rgba(1, 4, 12, 0.78)");
+    const litHardware = drawOrder.slice(maskIndex + 1);
+    const equippedSlotIndex = litHardware.findIndex(({ style }) => style === "#123342");
+    const emptySlotIndex = litHardware.findIndex(({ style }) => style === "#101c29");
+    expect(litHardware.slice(equippedSlotIndex - 1, equippedSlotIndex + 1)).toEqual([
+      { kind: "stroke", style: "#67e8f9", alpha: 0.62 },
+      { kind: "fill", style: "#123342", alpha: 0.62 },
+    ]);
+    expect(litHardware.slice(emptySlotIndex - 1, emptySlotIndex + 1)).toEqual([
+      { kind: "stroke", style: "rgba(100, 116, 139, 0.42)", alpha: 1 },
+      { kind: "fill", style: "#101c29", alpha: 1 },
+    ]);
+    expect(drawOrder.slice(0, maskIndex)).toContainEqual({
+      kind: "fill",
+      style: "rgba(34, 211, 238, 0.08)",
+      alpha: 1,
+    });
     expect(alphaValues.some((alpha) => alpha > 0.08 && alpha < 0.17)).toBe(
       true,
     );
